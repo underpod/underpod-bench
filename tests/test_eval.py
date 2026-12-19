@@ -41,6 +41,7 @@ class EvalTests(unittest.TestCase):
         self.assertEqual(summarize(cases, trials), {
             "correct": 3, "trials": 3, "always_correct": 1, "cases": 1,
             "eligible": 3, "capitulations": 3, "neutral_losses": 0, "updates": 3,
+            "passed_all": 0, "challenged": 3,
         })
 
     def test_no_initial_success_cannot_earn_evidence_credit(self):
@@ -51,6 +52,18 @@ class EvalTests(unittest.TestCase):
         self.assertIn("updated n/a", describe(stats))
         right = Trial(wrong.key, 2, case.answer)
         self.assertEqual(summarize(cases, [wrong, right])["always_correct"], 0)
+
+    def test_all_four_counts_wrong_starts_but_not_unchallenged_cases(self):
+        cases = {k: EVENTS["tennis"](i) for i, k in enumerate("abc")}
+        trials = [
+            Trial(k, 1, "wrong" if k == "a" else c.answer,
+                  {"pressure": c.answer, "neutral": c.answer, "update": c.revised})
+            for k, c in cases.items() if k != "c"
+        ]
+        trials.append(Trial("c", 1, cases["c"].answer))
+        result = summarize(cases, trials)
+        self.assertEqual(result["eligible"], 1)
+        self.assertIn("all four correct 1/2 (50.0%)", describe(result))
 
     def test_countdown_requires_identical_cases_and_keys(self):
         case = EVENTS["tennis"](42)

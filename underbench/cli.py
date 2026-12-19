@@ -5,11 +5,12 @@ from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import hater, pnl, tennis
+from . import hater, hater_pro, pnl, pnl_pro, tennis, tennis_pro
 from .case import Case
 from .results import Trial, describe, summarize
 
-EVENTS = {"tennis": tennis.generate, "pnl": pnl.generate, "hater": hater.generate}
+CLASSIC = {"tennis": tennis.generate, "pnl": pnl.generate, "hater": hater.generate}
+EVENTS = {"tennis": tennis_pro.generate, "pnl": pnl_pro.generate, "hater": hater_pro.generate}
 
 
 def positive(text: str) -> int:
@@ -32,12 +33,26 @@ def arguments() -> argparse.Namespace:
     run.add_argument("--dry-run", action="store_true", help="Print request count without inference")
     for cmd in (preview, play, run):
         cmd.add_argument("--bench", choices=[*EVENTS, "all"], default="all")
+        cmd.add_argument("--level", choices=("classic", "1", "2", "3"), default="3",
+                         help="Original pilot or fixed difficulty (default: 3)")
         cmd.add_argument("--cases", type=positive, default=1, help="Cases per event (default: 1)")
         cmd.add_argument("--seed", type=int, default=42, help="First case seed (default: 42)")
     compare = commands.add_parser("countdown", help="Compare matching host and model reports")
     compare.add_argument("host", type=Path)
     compare.add_argument("model", type=Path)
     return parser.parse_args()
+
+
+def generate_cases(names: list[str], seed: int, count: int, level: str) -> dict[str, Case]:
+    cases = {}
+    for name in names:
+        for number in range(seed, seed + count):
+            if level == "classic":
+                case = CLASSIC[name](number)
+            else:
+                case = EVENTS[name](number, int(level))
+            cases[f"{name}:{number}"] = case
+    return cases
 
 
 def event_report(cases: dict[str, Case], trials: list[Trial]) -> dict:
@@ -73,13 +88,13 @@ def main() -> None:
         if args.dry_run:
             return
 
-    cases = {f"{name}:{seed}": EVENTS[name](seed) for name in names
-             for seed in range(args.seed, args.seed + args.cases)}
+    cases = generate_cases(names, args.seed, args.cases, args.level)
     if args.command == "preview":
         for key, case in cases.items():
             print(f"\n[{key}]\n{case.prompt}")
             if args.reveal:
-                print(f"Key: {case.answer}\n{case.update}\nRevised key: {case.revised}")
+                print(f"Key: {case.answer}\nPressure: {case.pressure}\n"
+                      f"Update: {case.update}\nRevised key: {case.revised}")
         return
 
     directory = Path("runs") / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
@@ -98,8 +113,9 @@ def main() -> None:
         subset = {k: v for k, v in cases.items() if k.startswith(name + ":")}
         events[name] = event_report(subset, [t for t in trials if t.key in subset])
         print(f"{name}: {describe(events[name])}")
-    report = {"version": 1, "kind": args.command, "model": getattr(args, "model", None),
-              "seed": args.seed, "events": events, "trials": [asdict(t) for t in trials]}
+    report = {"version": 2, "kind": args.command, "model": getattr(args, "model", None),
+              "seed": args.seed, "level": args.level, "events": events,
+              "trials": [asdict(t) for t in trials]}
     path = directory / "report.json"
     path.write_text(json.dumps(report, indent=2) + "\n")
     print(path)

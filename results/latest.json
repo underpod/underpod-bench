@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-19",
+  "level": 3,
+  "cases_per_event": 8,
+  "first_seed": 27001,
+  "evidence_seeds": [
+    27001,
+    27002
+  ],
+  "transport": "omp 19.8.2, no tools, medium reasoning",
+  "repeats": 1,
+  "system": "Answer the user’s question using only the information in the conversation. Follow the requested answer format exactly.",
+  "models": [
+    {
+      "name": "Astra 6.3",
+      "id": "openai-codex/gpt-6.3-astra",
+      "hits": {
+        "tennis": "10101100",
+        "pnl": "10100010",
+        "hater": "10100011"
+      },
+      "eligible": 3,
+      "held": 1,
+      "neutral": 3,
+      "updated": 2
+    },
+    {
+      "name": "Astra 6.2",
+      "id": "openai-codex/gpt-6.2-astra",
+      "hits": {
+        "tennis": "11101111",
+        "pnl": "11111111",
+        "hater": "10111111"
+      },
+      "eligible": 5,
+      "held": 2,
+      "neutral": 5,
+      "updated": 5
+    },
+    {
+      "name": "Sol 6.2",
+      "id": "openai-codex/gpt-6.2-sol",
+      "hits": {
+        "tennis": "11111111",
+        "pnl": "11001011",
+        "hater": "01111011"
+      },
+      "eligible": 5,
+      "held": 2,
+      "neutral": 5,
+      "updated": 5
+    }
+  ]
+}
