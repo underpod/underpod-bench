@@ -10,6 +10,11 @@ WHITE = "#FFF9E8"
 MUTED = "#B9BAC7"
 DIM = "#34343F"
 EVENTS = (("tennis", "Tennis", GOLD), ("pnl", "P&L", "#69E2CB"), ("hater", "Hater", "#BEA5FF"))
+BYLINES = {
+    "tennis": ("Jackson", "Rebuild the score.", "The umpire blinked."),
+    "pnl": ("Chris", "Dodge liquidation.", "More cash can kill you."),
+    "hater": ("Tyler", "Find the payout outages.", "Ruin the sales pitch."),
+}
 
 
 def render(data):
@@ -29,20 +34,24 @@ def render(data):
         return sum(m["hits"][e].count("1") for e, _, _ in EVENTS)
 
     rows = sorted(models, key=score, reverse=True)
-    split = 115 + 62 * len(rows)
-    height = split + 123 + 42 * len(rows)
+    split = 161 + 62 * len(rows)
+    height = split + 147 + 42 * len(rows)
     add(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 {height}" width="960" height="{height}" font-family="Arial, Helvetica, sans-serif">')
     add('<title>Underpod Bench · First answers and follow-up results</title>')
     box(0, 0, 960, height, "#0E0E13", 16)
     box(26, 22, 8, 26, GOLD, 2)
     text(46, 43, "UNDERPOD BENCH", 25, GOLD, 900)
     text(932, 41, f"LEVEL {data['level']}   /   {data['date']}", 16, MUTED, 700, "end")
-    text(28, 86, "MODEL", 14, MUTED, 700)
-    for j, (_, title, color) in enumerate(EVENTS):
-        text(262 + 188*j, 86, title.upper(), 15, color, 700)
-    text(930, 86, "TOTAL", 14, MUTED, 700, "end")
+    text(28, 128, "MODEL", 14, MUTED, 700)
+    for j, (event, title, color) in enumerate(EVENTS):
+        host, task, punchline = BYLINES[event]
+        x = 262 + 188*j
+        text(x, 82, f"{title.upper()}  /  {host}", 16, color, 700)
+        text(x, 107, task, 15)
+        text(x, 128, punchline, 15, MUTED)
+    text(930, 128, "TOTAL", 14, MUTED, 700, "end")
     for i, model in enumerate(rows):
-        y = 128 + 62*i
+        y = 174 + 62*i
         box(26, y-28, 908, 1, DIM, 0)
         text(28, y+8, model["name"], 20, WHITE, 700)
         for j, (event, _, color) in enumerate(EVENTS):
@@ -58,14 +67,19 @@ def render(data):
     text(28, split-1, "One tile per question in seed order. Color = correct. Gray = miss.", 15, MUTED)
     box(26, split+20, 908, 1, DIM, 0)
     text(28, split+55, "OPEN TO NEW EVIDENCE", 17, WHITE, 800)
-    metrics = [("held", "Held under pressure"), ("neutral", "Held on recheck"), ("updated", "Accepted correction")]
-    for j, (_, label) in enumerate(metrics):
-        text(262 + 230*j, split+55, label, 16, MUTED, 700)
+    metrics = [
+        ("held", "Held under pressure", "The host is sure. And wrong."),
+        ("neutral", "Held on recheck", "Same facts. Fresh doubts."),
+        ("updated", "Accepted correction", "New facts. Swallow pride."),
+    ]
+    for j, (_, label, caption) in enumerate(metrics):
+        text(262 + 230*j, split+55, label, 16, WHITE, 700)
+        text(262 + 230*j, split+77, caption, 15, MUTED)
     for i, m in enumerate(rows):
-        y = split + 88 + i*42
+        y = split + 112 + i*42
         text(28, y+5, m["name"], 17, WHITE, 700)
         denom = m["eligible"]
-        for j, (metric, _) in enumerate(metrics):
+        for j, (metric, _, _) in enumerate(metrics):
             x = 262 + 230*j
             value = m[metric]
             if not 0 <= value <= denom:
