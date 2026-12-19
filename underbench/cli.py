@@ -5,7 +5,7 @@ from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import hater, hater_pro, pnl, pnl_pro, tennis, tennis_pro
+from . import hater, hater_pro, ladder, pnl, pnl_pro, tennis, tennis_pro
 from .case import Case
 from .results import Trial, describe, summarize
 
@@ -33,10 +33,17 @@ def arguments() -> argparse.Namespace:
     run.add_argument("--dry-run", action="store_true", help="Print request count without inference")
     for cmd in (preview, play, run):
         cmd.add_argument("--bench", choices=[*EVENTS, "all"], default="all")
-        cmd.add_argument("--level", choices=("classic", "1", "2", "3"), default="3",
-                         help="Original pilot or fixed difficulty (default: 3)")
+        cmd.add_argument("--level", choices=("classic", *ladder.LEVELS, "ladder"), default="3",
+                         help="Single difficulty, classic pilot, or the full ladder (default: 3)")
         cmd.add_argument("--cases", type=positive, default=1, help="Cases per event (default: 1)")
         cmd.add_argument("--seed", type=int, default=42, help="First case seed (default: 42)")
+    field = commands.add_parser("field", help="Run the matched, six-level publication protocol via omp")
+    field.add_argument("--model", required=True, help="Exact gateway provider/model ID")
+    field.add_argument("--seed", type=int, default=ladder.SEED)
+    field.add_argument("--cases", type=positive, default=ladder.COUNT, help="Cases per host per level")
+    field.add_argument("--workers", type=positive, default=1)
+    field.add_argument("--resume", type=Path, help="Existing private run directory under runs/")
+    field.add_argument("--dry-run", action="store_true")
     compare = commands.add_parser("countdown", help="Compare matching host and model reports")
     compare.add_argument("host", type=Path)
     compare.add_argument("model", type=Path)
@@ -44,13 +51,17 @@ def arguments() -> argparse.Namespace:
 
 
 def generate_cases(names: list[str], seed: int, count: int, level: str) -> dict[str, Case]:
+    if level == "ladder":
+        return ladder.card(seed, count, names)
     cases = {}
     for name in names:
         for number in range(seed, seed + count):
             if level == "classic":
                 case = CLASSIC[name](number)
-            else:
+            elif level in ("1", "2", "3"):
                 case = EVENTS[name](number, int(level))
+            else:
+                case = ladder.make_case(name, level, number)
             cases[f"{name}:{number}"] = case
     return cases
 
@@ -81,9 +92,38 @@ def main() -> None:
         countdown(json.loads(args.host.read_text()), json.loads(args.model.read_text()))
         return
 
+    if args.command == "field":
+        from .field import run_card
+        from .scorecard import manifest, score
+        cases = ladder.card(args.seed, args.cases)
+        calls = len(cases) + sum(len(ladder.branches(k, c, args.seed)) for k, c in cases.items())
+        print(f"{args.model}: {len(cases)} cases, {calls} planned generations before retries", flush=True)
+        if args.dry_run:
+            return
+        directory = args.resume or Path("runs") / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
+        if args.resume and (not directory.is_dir() or directory.resolve().parent != Path("runs").resolve()):
+            raise SystemExit("Resume expects an existing run directory directly under runs/")
+        meta = manifest(cases, args.seed, args.cases)
+        identity = {"manifest": meta, "model": args.model}
+        config = directory / "field.json"
+        if args.resume:
+            if not config.exists() or json.loads(config.read_text()) != identity:
+                raise SystemExit("Resume requires the same model, seed, count and protocol")
+        else:
+            directory.mkdir(mode=0o700, parents=True)
+            config.write_text(json.dumps(identity, indent=2) + "\n")
+        print(f"Private run: {directory}", flush=True)
+        records = run_card(cases, args.model, args.seed, directory, args.workers)
+        result = score(cases, records, args.seed)
+        out = directory / "scores.json"
+        out.write_text(json.dumps({**identity, "result": result}, indent=2) + "\n")
+        print(f"Exact: {result['hits'].count('1')}/{len(cases)}\n{out}")
+        return
+
     names = list(EVENTS) if args.bench == "all" else [args.bench]
     if args.command == "run":
-        calls = len(names) * args.cases * args.repeats * (4 if args.evidence else 1)
+        tiers = len(ladder.LEVELS) if args.level == "ladder" else 1
+        calls = len(names) * tiers * args.cases * args.repeats * (4 if args.evidence else 1)
         print(f"{args.model}: {calls} planned generations before retries", flush=True)
         if args.dry_run:
             return

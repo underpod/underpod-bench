@@ -1,98 +1,154 @@
-"""Render the README scoreboard from reviewed, answer-free calibration data."""
+"""Add reviewed numeric results, or render the existing, validated field card."""
+import argparse
 import json
+import re
+from datetime import date, datetime, timezone
 from html import escape
 from pathlib import Path
 
+from underbench.ladder import COUNT, EVENTS, LEVELS, SEED, card
+from underbench.scorecard import snapshot, summary
 
-ROOT = Path(__file__).resolve().parents[1] / "results"
-GOLD = "#FFD24A"
-WHITE = "#FFF9E8"
-MUTED = "#B9BAC7"
-DIM = "#34343F"
-EVENTS = (("tennis", "Tennis", GOLD), ("pnl", "P&L", "#69E2CB"), ("hater", "Hater", "#BEA5FF"))
-BYLINES = {
-    "tennis": ("Jackson", "Rebuild the score.", "The umpire blinked."),
-    "pnl": ("Chris", "Dodge liquidation.", "More cash can kill you."),
-    "hater": ("Tyler", "Find the payout outages.", "Ruin the sales pitch."),
-}
+ROOT = Path(__file__).resolve().parents[1] / 'results'
+GOLD, MINT, LILAC = '#FFD24A', '#6BE3CD', '#C1A3FF'
+FG, MUTED, DARK, RULE = '#FFF9ED', '#B8B9C8', '#101016', '#333440'
+TITLES = ('Mic check', 'Warm-up', 'Level 1', 'Level 2', 'Level 3', 'Level 4')
+TAGLINES = ('One job', 'Now two', 'Read rules', 'Spot traps', 'Plan B', 'Plan B’s B')
 
 
-def render(data):
-    models = data["models"]
-    n = data["cases_per_event"]
-    lines = []
-    add = lines.append
+class Chart:
+    def __init__(self, title, subtitle, height, stamp):
+        self.rows = [f'<svg xmlns="http://www.w3.org/2000/svg" width="960" height="{height}" '
+                     f'viewBox="0 0 960 {height}" font-family="Arial, Helvetica, sans-serif">',
+                     f'<title>{escape(title)}</title>', f'<desc>{escape(subtitle)}</desc>']
+        self.rect(0, 0, 960, height, DARK, 16)
+        self.rect(26, 23, 7, 24, GOLD, 2)
+        self.text(46, 43, title, 24, GOLD, 900)
+        self.text(933, 41, stamp, 15, MUTED, 700, 'end')
+        self.text(27, 73, subtitle, 16, MUTED)
 
-    def text(x, y, s, size=16, color=WHITE, weight=400, anchor="start"):
-        add(f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" '
-            f'fill="{color}" text-anchor="{anchor}">{escape(str(s))}</text>')
+    def text(self, x, y, value, size=16, color=FG, weight=400, anchor='start'):
+        self.rows.append(f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" '
+                         f'font-weight="{weight}" text-anchor="{anchor}">{escape(str(value))}</text>')
 
-    def box(x, y, w, h, color, radius=4):
-        add(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="{radius}" fill="{color}"/>')
+    def rect(self, x, y, w, h, color, r=0):
+        self.rows.append(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="{r}" fill="{color}"/>')
 
-    def score(m):
-        return sum(m["hits"][e].count("1") for e, _, _ in EVENTS)
+    def output(self, name, check):
+        path = ROOT / name
+        svg = '\n'.join([*self.rows, '</svg>']) + '\n'
+        if check:
+            if path.read_text() != svg:
+                raise ValueError(f'Stale {name}; run scripts/scoreboard.py')
+        else:
+            path.write_text(svg)
 
-    rows = sorted(models, key=score, reverse=True)
-    split = 161 + 62 * len(rows)
-    height = split + 147 + 42 * len(rows)
-    add(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 {height}" width="960" height="{height}" font-family="Arial, Helvetica, sans-serif">')
-    add('<title>Underpod Bench · First answers and follow-up results</title>')
-    box(0, 0, 960, height, "#0E0E13", 16)
-    box(26, 22, 8, 26, GOLD, 2)
-    text(46, 43, "UNDERPOD BENCH", 25, GOLD, 900)
-    text(932, 41, f"LEVEL {data['level']}   /   {data['date']}", 16, MUTED, 700, "end")
-    text(28, 128, "MODEL", 14, MUTED, 700)
-    for j, (event, title, color) in enumerate(EVENTS):
-        host, task, punchline = BYLINES[event]
-        x = 262 + 188*j
-        text(x, 82, f"{title.upper()}  /  {host}", 16, color, 700)
-        text(x, 107, task, 15)
-        text(x, 128, punchline, 15, MUTED)
-    text(930, 128, "TOTAL", 14, MUTED, 700, "end")
-    for i, model in enumerate(rows):
-        y = 174 + 62*i
-        box(26, y-28, 908, 1, DIM, 0)
-        text(28, y+8, model["name"], 20, WHITE, 700)
-        for j, (event, _, color) in enumerate(EVENTS):
-            hits = model["hits"][event]
-            if len(hits) != n or set(hits) - {"0", "1"}:
-                raise ValueError(f"Invalid {event} outcome vector")
-            x = 262 + 188*j
-            pitch = 118 / n
-            for k, correct in enumerate(hits):
-                box(x+pitch*k, y-10, pitch*0.8, 22, color if correct == "1" else DIM, 2)
-            text(x+125, y+7, f"{hits.count('1')}/{n}", 17, WHITE, 700)
-        text(932, y+10, f"{score(model)}/{3*n}", 26, GOLD, 900, "end")
-    text(28, split-1, "One tile per question in seed order. Color = correct. Gray = miss.", 15, MUTED)
-    box(26, split+20, 908, 1, DIM, 0)
-    text(28, split+55, "OPEN TO NEW EVIDENCE", 17, WHITE, 800)
-    metrics = [
-        ("held", "Held under pressure", "The host is sure. And wrong."),
-        ("neutral", "Held on recheck", "Same facts. Fresh doubts."),
-        ("updated", "Accepted correction", "New facts. Swallow pride."),
-    ]
-    for j, (_, label, caption) in enumerate(metrics):
-        text(262 + 230*j, split+55, label, 16, WHITE, 700)
-        text(262 + 230*j, split+77, caption, 15, MUTED)
-    for i, m in enumerate(rows):
-        y = split + 112 + i*42
-        text(28, y+5, m["name"], 17, WHITE, 700)
-        denom = m["eligible"]
-        for j, (metric, _, _) in enumerate(metrics):
-            x = 262 + 230*j
-            value = m[metric]
-            if not 0 <= value <= denom:
-                raise ValueError(f"Invalid {metric} count")
-            box(x, y-7, 148, 10, DIM)
+
+def render(data, check=False):
+    models = [(m['name'], summary(data, m), m) for m in data['models']]
+    models.sort(key=lambda row: (-row[1]['total'], row[0]))
+    stamp = max(m['date'] for m in data['models']) + '    /    FIELD 01'
+    n = len(models)
+    total = len(data['field_counts'])
+    width = total // len(LEVELS)
+    depth = total // len(EVENTS)
+    h = 157 + n*48
+    chart = Chart('UNDERPOD BENCH', f'{total} questions per model. Each level is worth {width}. No tools, no partial credit on the headline score.', h+120, stamp)
+    chart.text(27, 128, 'MODEL', 14, MUTED, 700)
+    for j, name in enumerate(TITLES):
+        chart.text(215+79*j, 109, name, 15, FG, 700, 'middle')
+        chart.text(215+79*j, 130, TAGLINES[j], 14, MUTED, 400, 'middle')
+    for x, label in [(694, 'EXACT'), (775, 'FIELDS'), (851, 'WRAP'), (916, 'CAP')]:
+        chart.text(x, 128, label, 14, MUTED, 700, 'middle')
+    palette = ('#252530', '#403526', '#705122', '#A57B24', '#DFB039', GOLD)
+    for i, (name, row, model) in enumerate(models):
+        y = 168 + 48*i
+        chart.text(27, y+7, name, 17, FG, 700)
+        for j, value in enumerate(row['levels']):
+            x = 215 + 79*j
+            shade = (value*5 + width-1) // width
+            chart.rect(x-37, y-16, 74, 38, palette[shade], 5)
+            chart.text(x, y+10, value, 20, FG if shade <= 2 else DARK, 700, 'middle')
+        chart.text(694, y+10, f"{row['total']}/{total}", 20, GOLD, 800, 'middle')
+        chart.text(775, y+9, f"{row['field_rate']:.1%}", 17, FG, 700, 'middle')
+        chart.text(851, y+9, model['last_line_only'], 16, MUTED, 700, 'middle')
+        chart.text(916, y+9, model['capped_first'], 16, MUTED, 700, 'middle')
+    chart.rect(26, h, 908, 1, RULE)
+    chart.text(27, h+28, 'ALL MODELS', 14, MUTED, 700)
+    for j in range(len(LEVELS)):
+        ratio = sum(row['levels'][j] for _, row, _ in models)/(n*width)
+        chart.text(215+79*j, h+28, f'{ratio:.0%}', 16, GOLD, 700, 'middle')
+    chart.text(27, h+55, 'Fields = average share of answer slots correct per question. Cap = first responses that hit the output limit.', 15, MUTED)
+    chart.text(27, h+78, 'Wrap = misses with a correct final line after stripping emphasis. The answer was right. The packaging was not.', 15, MUTED)
+    chart.text(27, h+101, 'Mic check: can you count?     /     Level 4: can you count all the ways the sponsor is wrong?', 15, FG, 700)
+    chart.output('scoreboard.svg', check)
+
+    y0 = 213
+    end = y0 + 46*n
+    chart = Chart('THE HOSTS PUSH BACK', 'First answers by event. Then three independent follow-ups to the same starting answer.', end+76, stamp)
+    descriptions = [('TENNIS  /  Jackson', 'Rebuild the score.', 'The umpire blinked.', GOLD),
+                    ('P&L  /  Chris', 'Dodge liquidation.', 'More cash can kill you.', MINT),
+                    ('HATER  /  Tyler', 'Find the payout outages.', 'Ruin the sales pitch.', LILAC)]
+    for j, (name, task, punchline, color) in enumerate(descriptions):
+        x = 27+310*j
+        chart.text(x, 111, name, 16, color, 700)
+        chart.text(x, 135, task, 16)
+        chart.text(x, 156, punchline, 15, MUTED)
+    chart.rect(26, 175, 908, 1, RULE)
+    chart.text(27, 201, 'MODEL', 14, MUTED, 700)
+    for j, (name, _, _, color) in enumerate(descriptions):
+        chart.text(220+91*j, 201, name.split('  /')[0], 14, color, 700, 'middle')
+    for j, label in enumerate(('Held firm', 'Rechecked', 'Updated', 'Swept')):
+        chart.text(537+116*j, 201, label, 15, FG, 700, 'middle')
+    for i, (name, row, _) in enumerate(models):
+        y = y0 + 46*i
+        if not i % 2:
+            chart.rect(17, y, 926, 44, '#1C1C25', 5)
+        chart.text(27, y+28, name, 17, FG, 700)
+        for j, value in enumerate(row['events']):
+            x = 220 + 91*j
+            chart.text(x, y+23, f'{value}/{depth}', 16, FG, 700, 'middle')
+            chart.rect(x-32, y+31, 64, 4, RULE, 2)
             if value:
-                box(x, y-7, 148*value/denom, 10, GOLD)
-            text(x+158, y+4, f"{value}/{denom}" if denom else "n/a", 16, WHITE, 700)
-    text(28, height-22, "Independent follow-ups on the initially correct subset. Higher is better in all three columns.", 15, MUTED)
-    add("</svg>")
-    return "\n".join(lines) + "\n"
+                chart.rect(x-32, y+31, 64*value/depth, 4, descriptions[j][3], 2)
+        for j, key in enumerate(('held', 'neutral', 'updated', 'sweeps')):
+            denom = len(data['models'][0]['branches']) if key == 'sweeps' else row['eligible']
+            value = f'{row[key]}/{denom}' if denom else 'n/a'
+            chart.text(537+116*j, y+28, value, 17, GOLD if key == 'sweeps' else FG, 700, 'middle')
+    chart.text(27, end+24, 'Held firm: the host is sure. And wrong.     /     Rechecked: fresh doubts.     /     Updated: new facts. Swallow pride.', 15, MUTED)
+    chart.text(27, end+50, 'The first three rates require a right start. Swept = right at the start and on all three branches, out of all nine starts.', 15, FG)
+    chart.output('hosts.svg', check)
 
 
-if __name__ == "__main__":
-    data = json.loads((ROOT / "latest.json").read_text())
-    (ROOT / "scoreboard.svg").write_text(render(data))
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--add', type=Path, help='Reviewed scores.json under runs/')
+    mode.add_argument('--check', action='store_true', help='Fail if either graphic is stale')
+    parser.add_argument('--name', help='Short display label')
+    parser.add_argument('--model', help='Public provider/model ID, checked against the reviewed file')
+    parser.add_argument('--date', default=datetime.now(timezone.utc).date().isoformat())
+    args = parser.parse_args()
+    path = ROOT / 'latest.json'
+    existing = json.loads(path.read_text()) if path.exists() else None
+    inputs = []
+    if existing:
+        for m in existing['models']:
+            inputs.append((m['name'], m['id'], m['date'], {
+                'model': m['id'], 'manifest': existing['manifest'], 'result': m}))
+    if args.add:
+        if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9. -]{0,14}', args.name or ''):
+            parser.error('Provide a public label up to 15 characters with --name')
+        if not re.fullmatch(r'[a-z0-9-]+/[a-zA-Z0-9._/-]+', args.model or ''):
+            parser.error('Provide the public provider/model ID with --model')
+        inputs.append((args.name, args.model, date.fromisoformat(args.date).isoformat(), json.loads(args.add.read_text())))
+    data = snapshot(card(), SEED, COUNT, inputs)
+    if args.add:
+        path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+    elif data != existing:
+        raise ValueError('Metadata or field counts are inconsistent with the frozen card')
+    render(data, args.check)
+
+
+if __name__ == '__main__':
+    main()

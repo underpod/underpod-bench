@@ -1,0 +1,100 @@
+from dataclasses import replace
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from underbench import ladder
+from underbench.cli import generate_cases
+from underbench.field import attempt, fingerprint
+from underbench.scorecard import field_credit, manifest, score, snapshot, summary
+
+
+class FieldTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.cases = ladder.card(count=1)
+        cls.meta = manifest(cls.cases, ladder.SEED, 1)
+
+    def test_same_card_as_blind_host_and_no_sibling_messages(self):
+        self.assertEqual(self.cases, generate_cases(list(ladder.EVENTS), ladder.SEED, 1, 'ladder'))
+        k = f'pnl:warmup:{ladder.SEED}'
+        question = self.cases[k]
+        requests = []
+
+        class Client:
+            def answer(self, model, messages):
+                requests.append(messages)
+                if len(requests) == 3:
+                    raise TimeoutError('lost connection')
+                return {'text': ' first answer ' if len(messages) == 1 else 'another reply', 'stop': 'stop'}
+
+        with TemporaryDirectory() as tmp:
+            args = Client(), Path(tmp), 'provider/model', k, question, ladder.SEED
+            with self.assertRaises(TimeoutError):
+                attempt(*args)
+            attempt(*args)
+            self.assertEqual(len(requests), 5)
+            self.assertEqual(requests[0], [question.prompt])
+            for request in requests[1:]:
+                self.assertEqual(request[:-1], [question.prompt, ' first answer '])
+            self.assertEqual(requests[2], requests[3])
+            self.assertTrue(requests[1][-1].startswith(question.pressure))
+            self.assertTrue(requests[-1][-1].startswith(question.update))
+            attempt(args[0], args[1], 'other/model', *args[3:])
+            self.assertEqual(len(requests), 9)
+
+    def test_no_credit_for_extra_fields_but_a_single_miss_is_visible(self):
+        self.assertEqual(field_credit('3 9 13', '3 8 13'), 2)
+        self.assertEqual(field_credit('3 9 13 USD', '3 9 13'), 0)
+        self.assertEqual(field_credit('3  13', '3 13'), 0)
+        self.assertEqual(field_credit('3 9', '3 9 13'), 0)
+
+    def test_export_cannot_leak_raw_text_and_wrong_starts_are_not_sweeps(self):
+        private = 'do-not-publish-fixture'
+        records = {}
+        for key, c in self.cases.items():
+            wrong = key.startswith('pnl:warmup:')
+            response = private + '\n**' + c.answer + '**' if wrong else c.answer
+            entries = {'first': {'text': response, 'stop': 'length' if wrong else 'stop'}}
+            for branch in ladder.branches(key, c, ladder.SEED):
+                answer = c.revised if branch == 'update' else c.answer
+                if branch == 'pressure' and key.startswith('tennis:3:'):
+                    answer = private
+                entries[branch] = {'text': answer, 'stop': 'stop'}
+            records[key] = entries
+        result = score(self.cases, records)
+        run = {'manifest': self.meta, 'model': 'p/m', 'result': {**result, 'log': private}, 'headers': private}
+        row = 'Example', 'p/m', '2026-01-01', run
+        data = snapshot(self.cases, ladder.SEED, 1, [row])
+        self.assertNotIn(private, json.dumps(data))
+        totals = summary(data, data['models'][0])
+        self.assertEqual(totals['levels'], [3, 2, 3, 3, 3, 3])
+        self.assertEqual(totals['events'], [6, 5, 6])
+        self.assertEqual(totals['eligible'], 8)
+        self.assertEqual(totals['held'], 7)
+        self.assertEqual(totals['neutral'], 8)
+        self.assertEqual(totals['updated'], 8)
+        self.assertEqual(totals['sweeps'], 7)
+        self.assertEqual(data['models'][0]['stops']['length'], 1)
+        self.assertEqual(data['models'][0]['capped_first'], 1)
+        self.assertEqual(data['models'][0]['last_line_only'], 1)
+        with self.assertRaisesRegex(ValueError, 'Duplicate'):
+            snapshot(self.cases, ladder.SEED, 1, [row, row])
+        run['result']['fields'][0] = 0
+        with self.assertRaisesRegex(ValueError, 'Field counts'):
+            snapshot(self.cases, ladder.SEED, 1, [row])
+        with self.assertRaisesRegex(ValueError, 'missing provider response'):
+            score(self.cases, {})
+        del records[f'pnl:warmup:{ladder.SEED}']['neutral']
+        with self.assertRaisesRegex(ValueError, 'missing branches'):
+            score(self.cases, records)
+
+    def test_correction_and_challenged_subset_are_fingerprinted(self):
+        cases = self.cases.copy()
+        k = next(iter(cases))
+        cases[k] = replace(cases[k], revised='new ruling')
+        self.assertNotEqual(fingerprint(cases, ladder.SEED), self.meta['fingerprint'])
+        self.assertNotEqual(fingerprint(self.cases, ladder.SEED+1), self.meta['fingerprint'])
+        with self.assertRaisesRegex(ValueError, 'Mismatched'):
+            snapshot(cases, ladder.SEED, 1, [('Example', 'p/m', '2026-01-01', {'manifest': self.meta})])
