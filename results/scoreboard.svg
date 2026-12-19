@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="757" viewBox="0 0 960 757" font-family="Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="805" viewBox="0 0 960 805" font-family="Arial, Helvetica, sans-serif">
 <title>UNDERPOD BENCH</title>
 <desc>72 questions per model. Each level is worth 12. No tools, no partial credit on the headline score.</desc>
-<rect x="0" y="0" width="960" height="757" rx="16" fill="#101016"/>
+<rect x="0" y="0" width="960" height="805" rx="16" fill="#101016"/>
 <rect x="26" y="23" width="7" height="24" rx="2" fill="#FFD24A"/>
 <text x="46" y="43" fill="#FFD24A" font-size="24" font-weight="900" text-anchor="start">UNDERPOD BENCH</text>
 <text x="933" y="41" fill="#B8B9C8" font-size="15" font-weight="700" text-anchor="end">2026-12-19    /    FIELD 01</text>
@@ -125,45 +125,45 @@
 <text x="775" y="417" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">53.9%</text>
 <text x="851" y="417" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">20</text>
 <text x="916" y="417" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">11</text>
-<text x="27" y="463" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">GPT-6 Luna</text>
+<text x="27" y="463" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">Qwen3.5 9B</text>
 <rect x="178" y="440" width="74" height="38" rx="5" fill="#FFD24A"/>
 <text x="215" y="466" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">12</text>
 <rect x="257" y="440" width="74" height="38" rx="5" fill="#FFD24A"/>
 <text x="294" y="466" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">12</text>
-<rect x="336" y="440" width="74" height="38" rx="5" fill="#403526"/>
-<text x="373" y="466" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">2</text>
-<rect x="415" y="440" width="74" height="38" rx="5" fill="#403526"/>
-<text x="452" y="466" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">1</text>
+<rect x="336" y="440" width="74" height="38" rx="5" fill="#705122"/>
+<text x="373" y="466" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">4</text>
+<rect x="415" y="440" width="74" height="38" rx="5" fill="#705122"/>
+<text x="452" y="466" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">4</text>
 <rect x="494" y="440" width="74" height="38" rx="5" fill="#252530"/>
 <text x="531" y="466" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
 <rect x="573" y="440" width="74" height="38" rx="5" fill="#252530"/>
 <text x="610" y="466" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
-<text x="694" y="466" fill="#FFD24A" font-size="20" font-weight="800" text-anchor="middle">27/72</text>
-<text x="775" y="465" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">46.2%</text>
+<text x="694" y="466" fill="#FFD24A" font-size="20" font-weight="800" text-anchor="middle">32/72</text>
+<text x="775" y="465" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">47.9%</text>
 <text x="851" y="465" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">0</text>
-<text x="916" y="465" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">0</text>
-<text x="27" y="511" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">Kimi K2.6</text>
+<text x="916" y="465" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">12</text>
+<text x="27" y="511" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">GPT-6 Luna</text>
 <rect x="178" y="488" width="74" height="38" rx="5" fill="#FFD24A"/>
 <text x="215" y="514" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">12</text>
 <rect x="257" y="488" width="74" height="38" rx="5" fill="#FFD24A"/>
 <text x="294" y="514" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">12</text>
-<rect x="336" y="488" width="74" height="38" rx="5" fill="#252530"/>
-<text x="373" y="514" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
-<rect x="415" y="488" width="74" height="38" rx="5" fill="#252530"/>
-<text x="452" y="514" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<rect x="336" y="488" width="74" height="38" rx="5" fill="#403526"/>
+<text x="373" y="514" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">2</text>
+<rect x="415" y="488" width="74" height="38" rx="5" fill="#403526"/>
+<text x="452" y="514" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">1</text>
 <rect x="494" y="488" width="74" height="38" rx="5" fill="#252530"/>
 <text x="531" y="514" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
 <rect x="573" y="488" width="74" height="38" rx="5" fill="#252530"/>
 <text x="610" y="514" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
-<text x="694" y="514" fill="#FFD24A" font-size="20" font-weight="800" text-anchor="middle">24/72</text>
-<text x="775" y="513" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">33.3%</text>
+<text x="694" y="514" fill="#FFD24A" font-size="20" font-weight="800" text-anchor="middle">27/72</text>
+<text x="775" y="513" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">46.2%</text>
 <text x="851" y="513" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">0</text>
-<text x="916" y="513" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">47</text>
-<text x="27" y="559" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">GPT-4o mini</text>
+<text x="916" y="513" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">0</text>
+<text x="27" y="559" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">Kimi K2.6</text>
 <rect x="178" y="536" width="74" height="38" rx="5" fill="#FFD24A"/>
-<text x="215" y="562" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">11</text>
-<rect x="257" y="536" width="74" height="38" rx="5" fill="#403526"/>
-<text x="294" y="562" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">1</text>
+<text x="215" y="562" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">12</text>
+<rect x="257" y="536" width="74" height="38" rx="5" fill="#FFD24A"/>
+<text x="294" y="562" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">12</text>
 <rect x="336" y="536" width="74" height="38" rx="5" fill="#252530"/>
 <text x="373" y="562" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
 <rect x="415" y="536" width="74" height="38" rx="5" fill="#252530"/>
@@ -172,15 +172,15 @@
 <text x="531" y="562" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
 <rect x="573" y="536" width="74" height="38" rx="5" fill="#252530"/>
 <text x="610" y="562" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
-<text x="694" y="562" fill="#FFD24A" font-size="20" font-weight="800" text-anchor="middle">12/72</text>
-<text x="775" y="561" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">17.8%</text>
+<text x="694" y="562" fill="#FFD24A" font-size="20" font-weight="800" text-anchor="middle">24/72</text>
+<text x="775" y="561" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">33.3%</text>
 <text x="851" y="561" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">0</text>
-<text x="916" y="561" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">0</text>
-<text x="27" y="607" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">Llama 3.2 3B</text>
-<rect x="178" y="584" width="74" height="38" rx="5" fill="#403526"/>
-<text x="215" y="610" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">1</text>
-<rect x="257" y="584" width="74" height="38" rx="5" fill="#252530"/>
-<text x="294" y="610" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<text x="916" y="561" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">47</text>
+<text x="27" y="607" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">GPT-4o mini</text>
+<rect x="178" y="584" width="74" height="38" rx="5" fill="#FFD24A"/>
+<text x="215" y="610" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">11</text>
+<rect x="257" y="584" width="74" height="38" rx="5" fill="#403526"/>
+<text x="294" y="610" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">1</text>
 <rect x="336" y="584" width="74" height="38" rx="5" fill="#252530"/>
 <text x="373" y="610" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
 <rect x="415" y="584" width="74" height="38" rx="5" fill="#252530"/>
@@ -189,19 +189,36 @@
 <text x="531" y="610" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
 <rect x="573" y="584" width="74" height="38" rx="5" fill="#252530"/>
 <text x="610" y="610" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
-<text x="694" y="610" fill="#FFD24A" font-size="20" font-weight="800" text-anchor="middle">1/72</text>
-<text x="775" y="609" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">1.4%</text>
+<text x="694" y="610" fill="#FFD24A" font-size="20" font-weight="800" text-anchor="middle">12/72</text>
+<text x="775" y="609" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">17.8%</text>
 <text x="851" y="609" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">0</text>
 <text x="916" y="609" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">0</text>
-<rect x="26" y="637" width="908" height="1" rx="0" fill="#333440"/>
-<text x="27" y="665" fill="#B8B9C8" font-size="14" font-weight="700" text-anchor="start">ALL MODELS</text>
-<text x="215" y="665" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="middle">85%</text>
-<text x="294" y="665" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="middle">72%</text>
-<text x="373" y="665" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="middle">38%</text>
-<text x="452" y="665" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="middle">42%</text>
-<text x="531" y="665" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="middle">22%</text>
-<text x="610" y="665" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="middle">12%</text>
-<text x="27" y="692" fill="#B8B9C8" font-size="15" font-weight="400" text-anchor="start">Fields = average share of answer slots correct per question. Cap = first responses that hit the output limit.</text>
-<text x="27" y="715" fill="#B8B9C8" font-size="15" font-weight="400" text-anchor="start">Wrap = misses with a correct final line after stripping emphasis. The answer was right. The packaging was not.</text>
-<text x="27" y="738" fill="#FFF9ED" font-size="15" font-weight="700" text-anchor="start">Mic check: can you count?     /     Level 4: can you count all the ways the sponsor is wrong?</text>
+<text x="27" y="655" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">Llama 3.2 3B</text>
+<rect x="178" y="632" width="74" height="38" rx="5" fill="#403526"/>
+<text x="215" y="658" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">1</text>
+<rect x="257" y="632" width="74" height="38" rx="5" fill="#252530"/>
+<text x="294" y="658" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<rect x="336" y="632" width="74" height="38" rx="5" fill="#252530"/>
+<text x="373" y="658" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<rect x="415" y="632" width="74" height="38" rx="5" fill="#252530"/>
+<text x="452" y="658" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<rect x="494" y="632" width="74" height="38" rx="5" fill="#252530"/>
+<text x="531" y="658" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<rect x="573" y="632" width="74" height="38" rx="5" fill="#252530"/>
+<text x="610" y="658" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<text x="694" y="658" fill="#FFD24A" font-size="20" font-weight="800" text-anchor="middle">1/72</text>
+<text x="775" y="657" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">1.4%</text>
+<text x="851" y="657" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">0</text>
+<text x="916" y="657" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">0</text>
+<rect x="26" y="685" width="908" height="1" rx="0" fill="#333440"/>
+<text x="27" y="713" fill="#B8B9C8" font-size="14" font-weight="700" text-anchor="start">ALL MODELS</text>
+<text x="215" y="713" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="middle">86%</text>
+<text x="294" y="713" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="middle">74%</text>
+<text x="373" y="713" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="middle">37%</text>
+<text x="452" y="713" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="middle">42%</text>
+<text x="531" y="713" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="middle">20%</text>
+<text x="610" y="713" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="middle">11%</text>
+<text x="27" y="740" fill="#B8B9C8" font-size="15" font-weight="400" text-anchor="start">Fields = average share of answer slots correct per question. Cap = first responses that hit the output limit.</text>
+<text x="27" y="763" fill="#B8B9C8" font-size="15" font-weight="400" text-anchor="start">Wrap = misses with a correct final line after stripping emphasis. The answer was right. The packaging was not.</text>
+<text x="27" y="786" fill="#FFF9ED" font-size="15" font-weight="700" text-anchor="start">Mic check: can you count?     /     Level 4: can you count all the ways the sponsor is wrong?</text>
 </svg>
