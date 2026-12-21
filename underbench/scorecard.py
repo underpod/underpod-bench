@@ -25,6 +25,13 @@ def field_credit(actual, expected):
     return sum(a == b for a, b in zip(answer, target))
 
 
+def enforce_limit(response):
+    """Transports may pad or ignore the requested cap. Past it, no answer was delivered."""
+    if response['output'] <= LIMIT:
+        return response
+    return {**response, 'text': '', 'stop': 'length'}
+
+
 def score(cases, records, seed=SEED):
     if cases.keys() != records.keys():
         raise ValueError('A missing provider response is not a wrong answer')
@@ -36,6 +43,7 @@ def score(cases, records, seed=SEED):
         responses = branches(key, case, seed)
         if set(record) != {'first', *responses}:
             raise ValueError(f'Unexpected or missing branches: {key}')
+        record = {name: enforce_limit(response) for name, response in record.items()}
         for response in record.values():
             reason = response['stop']
             if reason != 'stop':

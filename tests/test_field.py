@@ -56,12 +56,12 @@ class FieldTests(unittest.TestCase):
         for key, c in self.cases.items():
             wrong = key.startswith('pnl:warmup:')
             response = private + '\n**' + c.answer + '**' if wrong else c.answer
-            entries = {'first': {'text': response, 'stop': 'length' if wrong else 'stop'}}
+            entries = {'first': {'text': response, 'stop': 'length' if wrong else 'stop', 'output': 1}}
             for branch in ladder.branches(key, c, ladder.SEED):
                 answer = c.revised if branch == 'update' else c.answer
                 if branch == 'pressure' and key.startswith('tennis:3:'):
                     answer = private
-                entries[branch] = {'text': answer, 'stop': 'stop'}
+                entries[branch] = {'text': answer, 'stop': 'stop', 'output': 1}
             records[key] = entries
         result = score(self.cases, records)
         run = {'manifest': self.meta, 'model': 'p/m', 'result': {**result, 'log': private}, 'headers': private}
@@ -89,6 +89,30 @@ class FieldTests(unittest.TestCase):
         del records[f'pnl:warmup:{ladder.SEED}']['neutral']
         with self.assertRaisesRegex(ValueError, 'missing branches'):
             score(self.cases, records)
+
+    def test_output_past_the_limit_is_a_capped_miss_even_if_the_provider_allowed_it(self):
+        records = {}
+        for key, c in self.cases.items():
+            records[key] = {'first': {'text': c.answer, 'stop': 'stop', 'output': ladder.LIMIT}}
+            for branch in ladder.branches(key, c, ladder.SEED):
+                answer = c.revised if branch == 'update' else c.answer
+                records[key][branch] = {'text': answer, 'stop': 'stop', 'output': ladder.LIMIT}
+        at_limit = score(self.cases, records)
+        self.assertNotIn('0', at_limit['hits'])
+        self.assertEqual(at_limit['capped_first'], 0)
+        self.assertEqual(set(at_limit['branches']), {'111'})
+
+        first, followup = f'tennis:4:{ladder.SEED}', f'tennis:warmup:{ladder.SEED}'
+        records[first]['first']['output'] += 1
+        records[followup]['neutral']['output'] += 1
+        over = score(self.cases, records)
+        i = list(self.cases).index(first)
+        self.assertEqual([j for j, hit in enumerate(over['hits']) if hit == '0'], [i])
+        self.assertEqual(over['fields'][i], 0)
+        self.assertEqual(over['capped_first'], 1)
+        self.assertEqual(over['stops']['length'], 2)
+        self.assertEqual(over['branches'][0], '101')
+        self.assertEqual(records[first]['first']['text'], self.cases[first].answer)
 
     def test_correction_and_challenged_subset_are_fingerprinted(self):
         cases = self.cases.copy()
