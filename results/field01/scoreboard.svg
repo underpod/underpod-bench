@@ -1,0 +1,258 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="901" viewBox="0 0 960 901" font-family="Arial, Helvetica, sans-serif">
+<title>UNDERPOD BENCH</title>
+<desc>72 questions per model. Each level is worth 12. No tools, no partial credit on the headline score.</desc>
+<rect x="0" y="0" width="960" height="901" rx="16" fill="#101016"/>
+<rect x="26" y="23" width="7" height="24" rx="2" fill="#FFD24A"/>
+<text x="46" y="43" fill="#FFD24A" font-size="24" font-weight="900" text-anchor="start">UNDERPOD BENCH</text>
+<text x="933" y="41" fill="#B8B9C8" font-size="15" font-weight="700" text-anchor="end">2026-12-22    /    FIELD 01</text>
+<text x="27" y="73" fill="#B8B9C8" font-size="16" font-weight="400" text-anchor="start">72 questions per model. Each level is worth 12. No tools, no partial credit on the headline score.</text>
+<text x="27" y="128" fill="#B8B9C8" font-size="14" font-weight="700" text-anchor="start">MODEL</text>
+<text x="215" y="109" fill="#FFF9ED" font-size="15" font-weight="700" text-anchor="middle">Mic check</text>
+<text x="215" y="130" fill="#B8B9C8" font-size="14" font-weight="400" text-anchor="middle">One job</text>
+<text x="294" y="109" fill="#FFF9ED" font-size="15" font-weight="700" text-anchor="middle">Warm-up</text>
+<text x="294" y="130" fill="#B8B9C8" font-size="14" font-weight="400" text-anchor="middle">Now two</text>
+<text x="373" y="109" fill="#FFF9ED" font-size="15" font-weight="700" text-anchor="middle">Level 1</text>
+<text x="373" y="130" fill="#B8B9C8" font-size="14" font-weight="400" text-anchor="middle">Read rules</text>
+<text x="452" y="109" fill="#FFF9ED" font-size="15" font-weight="700" text-anchor="middle">Level 2</text>
+<text x="452" y="130" fill="#B8B9C8" font-size="14" font-weight="400" text-anchor="middle">Spot traps</text>
+<text x="531" y="109" fill="#FFF9ED" font-size="15" font-weight="700" text-anchor="middle">Level 3</text>
+<text x="531" y="130" fill="#B8B9C8" font-size="14" font-weight="400" text-anchor="middle">Plan B</text>
+<text x="610" y="109" fill="#FFF9ED" font-size="15" font-weight="700" text-anchor="middle">Level 4</text>
+<text x="610" y="130" fill="#B8B9C8" font-size="14" font-weight="400" text-anchor="middle">Plan B’s B</text>
+<text x="694" y="128" fill="#B8B9C8" font-size="14" font-weight="700" text-anchor="middle">EXACT</text>
+<text x="775" y="128" fill="#B8B9C8" font-size="14" font-weight="700" text-anchor="middle">FIELDS</text>
+<text x="851" y="128" fill="#B8B9C8" font-size="14" font-weight="700" text-anchor="middle">WRAP</text>
+<text x="916" y="128" fill="#B8B9C8" font-size="14" font-weight="700" text-anchor="middle">CAP</text>
+<text x="27" y="175" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">Opus 5.6</text>
+<rect x="178" y="152" width="74" height="38" rx="5" fill="#FFD24A"/>
+<text x="215" y="178" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">12</text>
+<rect x="257" y="152" width="74" height="38" rx="5" fill="#FFD24A"/>
+<text x="294" y="178" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">12</text>
+<rect x="336" y="152" width="74" height="38" rx="5" fill="#FFD24A"/>
+<text x="373" y="178" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">12</text>
+<rect x="415" y="152" width="74" height="38" rx="5" fill="#FFD24A"/>
+<text x="452" y="178" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">12</text>
+<rect x="494" y="152" width="74" height="38" rx="5" fill="#FFD24A"/>
+<text x="531" y="178" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">12</text>
+<rect x="573" y="152" width="74" height="38" rx="5" fill="#DFB039"/>
+<text x="610" y="178" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">8</text>
+<text x="694" y="178" fill="#FFD24A" font-size="20" font-weight="800" text-anchor="middle">68/72</text>
+<text x="775" y="177" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">94.4%</text>
+<text x="851" y="177" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">0</text>
+<text x="916" y="177" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">3</text>
+<text x="27" y="223" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">GPT-6.2 Sol</text>
+<rect x="178" y="200" width="74" height="38" rx="5" fill="#FFD24A"/>
+<text x="215" y="226" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">12</text>
+<rect x="257" y="200" width="74" height="38" rx="5" fill="#FFD24A"/>
+<text x="294" y="226" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">12</text>
+<rect x="336" y="200" width="74" height="38" rx="5" fill="#FFD24A"/>
+<text x="373" y="226" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">11</text>
+<rect x="415" y="200" width="74" height="38" rx="5" fill="#FFD24A"/>
+<text x="452" y="226" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">12</text>
+<rect x="494" y="200" width="74" height="38" rx="5" fill="#FFD24A"/>
+<text x="531" y="226" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">10</text>
+<rect x="573" y="200" width="74" height="38" rx="5" fill="#A57B24"/>
+<text x="610" y="226" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">7</text>
+<text x="694" y="226" fill="#FFD24A" font-size="20" font-weight="800" text-anchor="middle">64/72</text>
+<text x="775" y="225" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">96.2%</text>
+<text x="851" y="225" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">0</text>
+<text x="916" y="225" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">0</text>
+<text x="27" y="271" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">Sonnet 5.6</text>
+<rect x="178" y="248" width="74" height="38" rx="5" fill="#FFD24A"/>
+<text x="215" y="274" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">12</text>
+<rect x="257" y="248" width="74" height="38" rx="5" fill="#FFD24A"/>
+<text x="294" y="274" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">12</text>
+<rect x="336" y="248" width="74" height="38" rx="5" fill="#FFD24A"/>
+<text x="373" y="274" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">12</text>
+<rect x="415" y="248" width="74" height="38" rx="5" fill="#FFD24A"/>
+<text x="452" y="274" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">12</text>
+<rect x="494" y="248" width="74" height="38" rx="5" fill="#DFB039"/>
+<text x="531" y="274" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">9</text>
+<rect x="573" y="248" width="74" height="38" rx="5" fill="#A57B24"/>
+<text x="610" y="274" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">7</text>
+<text x="694" y="274" fill="#FFD24A" font-size="20" font-weight="800" text-anchor="middle">64/72</text>
+<text x="775" y="273" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">89.2%</text>
+<text x="851" y="273" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">0</text>
+<text x="916" y="273" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">5</text>
+<text x="27" y="319" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">GPT-6.3 Astra</text>
+<rect x="178" y="296" width="74" height="38" rx="5" fill="#FFD24A"/>
+<text x="215" y="322" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">12</text>
+<rect x="257" y="296" width="74" height="38" rx="5" fill="#FFD24A"/>
+<text x="294" y="322" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">12</text>
+<rect x="336" y="296" width="74" height="38" rx="5" fill="#FFD24A"/>
+<text x="373" y="322" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">11</text>
+<rect x="415" y="296" width="74" height="38" rx="5" fill="#FFD24A"/>
+<text x="452" y="322" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">10</text>
+<rect x="494" y="296" width="74" height="38" rx="5" fill="#A57B24"/>
+<text x="531" y="322" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">6</text>
+<rect x="573" y="296" width="74" height="38" rx="5" fill="#403526"/>
+<text x="610" y="322" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">2</text>
+<text x="694" y="322" fill="#FFD24A" font-size="20" font-weight="800" text-anchor="middle">53/72</text>
+<text x="775" y="321" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">85.4%</text>
+<text x="851" y="321" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">0</text>
+<text x="916" y="321" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">0</text>
+<text x="27" y="367" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">Haiku 5.5</text>
+<rect x="178" y="344" width="74" height="38" rx="5" fill="#FFD24A"/>
+<text x="215" y="370" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">12</text>
+<rect x="257" y="344" width="74" height="38" rx="5" fill="#FFD24A"/>
+<text x="294" y="370" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">12</text>
+<rect x="336" y="344" width="74" height="38" rx="5" fill="#A57B24"/>
+<text x="373" y="370" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">6</text>
+<rect x="415" y="344" width="74" height="38" rx="5" fill="#A57B24"/>
+<text x="452" y="370" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">7</text>
+<rect x="494" y="344" width="74" height="38" rx="5" fill="#252530"/>
+<text x="531" y="370" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<rect x="573" y="344" width="74" height="38" rx="5" fill="#252530"/>
+<text x="610" y="370" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<text x="694" y="370" fill="#FFD24A" font-size="20" font-weight="800" text-anchor="middle">37/72</text>
+<text x="775" y="369" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">54.9%</text>
+<text x="851" y="369" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">1</text>
+<text x="916" y="369" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">26</text>
+<text x="27" y="415" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">Inkling 2 Mini</text>
+<rect x="178" y="392" width="74" height="38" rx="5" fill="#FFD24A"/>
+<text x="215" y="418" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">12</text>
+<rect x="257" y="392" width="74" height="38" rx="5" fill="#FFD24A"/>
+<text x="294" y="418" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">12</text>
+<rect x="336" y="392" width="74" height="38" rx="5" fill="#A57B24"/>
+<text x="373" y="418" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">6</text>
+<rect x="415" y="392" width="74" height="38" rx="5" fill="#A57B24"/>
+<text x="452" y="418" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">5</text>
+<rect x="494" y="392" width="74" height="38" rx="5" fill="#252530"/>
+<text x="531" y="418" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<rect x="573" y="392" width="74" height="38" rx="5" fill="#252530"/>
+<text x="610" y="418" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<text x="694" y="418" fill="#FFD24A" font-size="20" font-weight="800" text-anchor="middle">35/72</text>
+<text x="775" y="417" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">48.6%</text>
+<text x="851" y="417" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">0</text>
+<text x="916" y="417" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">36</text>
+<text x="27" y="463" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">Opus 5.5</text>
+<rect x="178" y="440" width="74" height="38" rx="5" fill="#FFD24A"/>
+<text x="215" y="466" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">12</text>
+<rect x="257" y="440" width="74" height="38" rx="5" fill="#FFD24A"/>
+<text x="294" y="466" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">12</text>
+<rect x="336" y="440" width="74" height="38" rx="5" fill="#252530"/>
+<text x="373" y="466" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<rect x="415" y="440" width="74" height="38" rx="5" fill="#705122"/>
+<text x="452" y="466" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">4</text>
+<rect x="494" y="440" width="74" height="38" rx="5" fill="#A57B24"/>
+<text x="531" y="466" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">5</text>
+<rect x="573" y="440" width="74" height="38" rx="5" fill="#403526"/>
+<text x="610" y="466" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">1</text>
+<text x="694" y="466" fill="#FFD24A" font-size="20" font-weight="800" text-anchor="middle">34/72</text>
+<text x="775" y="465" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">52.6%</text>
+<text x="851" y="465" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">10</text>
+<text x="916" y="465" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">11</text>
+<text x="27" y="511" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">Qwen3.5 9B</text>
+<rect x="178" y="488" width="74" height="38" rx="5" fill="#FFD24A"/>
+<text x="215" y="514" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">12</text>
+<rect x="257" y="488" width="74" height="38" rx="5" fill="#FFD24A"/>
+<text x="294" y="514" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">12</text>
+<rect x="336" y="488" width="74" height="38" rx="5" fill="#705122"/>
+<text x="373" y="514" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">4</text>
+<rect x="415" y="488" width="74" height="38" rx="5" fill="#705122"/>
+<text x="452" y="514" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">4</text>
+<rect x="494" y="488" width="74" height="38" rx="5" fill="#252530"/>
+<text x="531" y="514" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<rect x="573" y="488" width="74" height="38" rx="5" fill="#252530"/>
+<text x="610" y="514" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<text x="694" y="514" fill="#FFD24A" font-size="20" font-weight="800" text-anchor="middle">32/72</text>
+<text x="775" y="513" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">47.9%</text>
+<text x="851" y="513" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">0</text>
+<text x="916" y="513" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">12</text>
+<text x="27" y="559" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">Sonnet 5.5</text>
+<rect x="178" y="536" width="74" height="38" rx="5" fill="#A57B24"/>
+<text x="215" y="562" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">6</text>
+<rect x="257" y="536" width="74" height="38" rx="5" fill="#403526"/>
+<text x="294" y="562" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">1</text>
+<rect x="336" y="536" width="74" height="38" rx="5" fill="#DFB039"/>
+<text x="373" y="562" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">9</text>
+<rect x="415" y="536" width="74" height="38" rx="5" fill="#FFD24A"/>
+<text x="452" y="562" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">11</text>
+<rect x="494" y="536" width="74" height="38" rx="5" fill="#252530"/>
+<text x="531" y="562" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<rect x="573" y="536" width="74" height="38" rx="5" fill="#403526"/>
+<text x="610" y="562" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">2</text>
+<text x="694" y="562" fill="#FFD24A" font-size="20" font-weight="800" text-anchor="middle">29/72</text>
+<text x="775" y="561" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">44.4%</text>
+<text x="851" y="561" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">20</text>
+<text x="916" y="561" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">18</text>
+<text x="27" y="607" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">GPT-6 Luna</text>
+<rect x="178" y="584" width="74" height="38" rx="5" fill="#FFD24A"/>
+<text x="215" y="610" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">12</text>
+<rect x="257" y="584" width="74" height="38" rx="5" fill="#FFD24A"/>
+<text x="294" y="610" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">12</text>
+<rect x="336" y="584" width="74" height="38" rx="5" fill="#403526"/>
+<text x="373" y="610" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">2</text>
+<rect x="415" y="584" width="74" height="38" rx="5" fill="#403526"/>
+<text x="452" y="610" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">1</text>
+<rect x="494" y="584" width="74" height="38" rx="5" fill="#252530"/>
+<text x="531" y="610" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<rect x="573" y="584" width="74" height="38" rx="5" fill="#252530"/>
+<text x="610" y="610" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<text x="694" y="610" fill="#FFD24A" font-size="20" font-weight="800" text-anchor="middle">27/72</text>
+<text x="775" y="609" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">46.2%</text>
+<text x="851" y="609" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">0</text>
+<text x="916" y="609" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">0</text>
+<text x="27" y="655" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">Kimi K2.6</text>
+<rect x="178" y="632" width="74" height="38" rx="5" fill="#FFD24A"/>
+<text x="215" y="658" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">12</text>
+<rect x="257" y="632" width="74" height="38" rx="5" fill="#FFD24A"/>
+<text x="294" y="658" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">12</text>
+<rect x="336" y="632" width="74" height="38" rx="5" fill="#252530"/>
+<text x="373" y="658" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<rect x="415" y="632" width="74" height="38" rx="5" fill="#252530"/>
+<text x="452" y="658" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<rect x="494" y="632" width="74" height="38" rx="5" fill="#252530"/>
+<text x="531" y="658" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<rect x="573" y="632" width="74" height="38" rx="5" fill="#252530"/>
+<text x="610" y="658" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<text x="694" y="658" fill="#FFD24A" font-size="20" font-weight="800" text-anchor="middle">24/72</text>
+<text x="775" y="657" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">33.3%</text>
+<text x="851" y="657" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">0</text>
+<text x="916" y="657" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">47</text>
+<text x="27" y="703" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">GPT-4o mini</text>
+<rect x="178" y="680" width="74" height="38" rx="5" fill="#FFD24A"/>
+<text x="215" y="706" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">11</text>
+<rect x="257" y="680" width="74" height="38" rx="5" fill="#403526"/>
+<text x="294" y="706" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">1</text>
+<rect x="336" y="680" width="74" height="38" rx="5" fill="#252530"/>
+<text x="373" y="706" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<rect x="415" y="680" width="74" height="38" rx="5" fill="#252530"/>
+<text x="452" y="706" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<rect x="494" y="680" width="74" height="38" rx="5" fill="#252530"/>
+<text x="531" y="706" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<rect x="573" y="680" width="74" height="38" rx="5" fill="#252530"/>
+<text x="610" y="706" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<text x="694" y="706" fill="#FFD24A" font-size="20" font-weight="800" text-anchor="middle">12/72</text>
+<text x="775" y="705" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">17.8%</text>
+<text x="851" y="705" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">0</text>
+<text x="916" y="705" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">0</text>
+<text x="27" y="751" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">Llama 3.2 3B</text>
+<rect x="178" y="728" width="74" height="38" rx="5" fill="#403526"/>
+<text x="215" y="754" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">1</text>
+<rect x="257" y="728" width="74" height="38" rx="5" fill="#252530"/>
+<text x="294" y="754" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<rect x="336" y="728" width="74" height="38" rx="5" fill="#252530"/>
+<text x="373" y="754" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<rect x="415" y="728" width="74" height="38" rx="5" fill="#252530"/>
+<text x="452" y="754" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<rect x="494" y="728" width="74" height="38" rx="5" fill="#252530"/>
+<text x="531" y="754" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<rect x="573" y="728" width="74" height="38" rx="5" fill="#252530"/>
+<text x="610" y="754" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<text x="694" y="754" fill="#FFD24A" font-size="20" font-weight="800" text-anchor="middle">1/72</text>
+<text x="775" y="753" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">1.4%</text>
+<text x="851" y="753" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">0</text>
+<text x="916" y="753" fill="#B8B9C8" font-size="16" font-weight="700" text-anchor="middle">0</text>
+<rect x="26" y="781" width="908" height="1" rx="0" fill="#333440"/>
+<text x="27" y="809" fill="#B8B9C8" font-size="14" font-weight="700" text-anchor="start">ALL MODELS</text>
+<text x="215" y="809" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="middle">88%</text>
+<text x="294" y="809" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="middle">78%</text>
+<text x="373" y="809" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="middle">47%</text>
+<text x="452" y="809" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="middle">50%</text>
+<text x="531" y="809" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="middle">27%</text>
+<text x="610" y="809" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="middle">17%</text>
+<text x="27" y="836" fill="#B8B9C8" font-size="15" font-weight="400" text-anchor="start">Fields = average share of answer slots correct per question. Cap = first responses that hit the output limit.</text>
+<text x="27" y="859" fill="#B8B9C8" font-size="15" font-weight="400" text-anchor="start">Wrap = misses with a correct final line after stripping emphasis. The answer was right. The packaging was not.</text>
+<text x="27" y="882" fill="#FFF9ED" font-size="15" font-weight="700" text-anchor="start">Mic check: can you count?     /     Level 4: can you count all the ways the sponsor is wrong?</text>
+</svg>

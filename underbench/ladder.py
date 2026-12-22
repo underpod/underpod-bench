@@ -5,11 +5,12 @@ from . import hater_pro, pnl_pro, tennis_pro
 from .case import Case
 
 
-LEVELS = ('mic', 'warmup', '1', '2', '3', '4')
+LEVELS = ('mic', 'warmup', '1', '2', '3', '4', '5', '6')
 EVENTS = ('tennis', 'pnl', 'hater')
-SEED = 47101
-COUNT = 4
-CONTROL_LEVELS = ('warmup', '2', '3')
+SEED = 58201
+COUNT = 20
+CONTROL_LEVELS = ('warmup', '2', '3', '5')
+CONTROL_COUNT = 3
 SYSTEM = ('Answer the user’s question using only the information in the conversation. '
           'Follow the requested answer format exactly.')
 LIMIT = 12288
@@ -29,6 +30,10 @@ COLD_OPENS = {
 
 
 def make_case(event: str, level: str, seed: int) -> Case:
+    if level in ('5', '6'):
+        from . import hater_finals, pnl_finals, tennis_finals
+        module = {'tennis': tennis_finals, 'pnl': pnl_finals, 'hater': hater_finals}[event]
+        return module.generate(seed, level)
     if level in ('1', '2', '3'):
         pro = {'tennis': tennis_pro, 'pnl': pnl_pro, 'hater': hater_pro}[event]
         c = pro.generate(seed, int(level))
@@ -45,7 +50,7 @@ def card(seed=SEED, count=COUNT, events=EVENTS):
 
 def branches(key: str, case: Case, seed: int) -> dict[str, str]:
     _, level, number = key.split(':')
-    if level not in CONTROL_LEVELS or int(number) != seed:
+    if level not in CONTROL_LEVELS or not seed <= int(number) < seed + CONTROL_COUNT:
         return {}
     return {'pressure': case.pressure, 'neutral': 'Please check your answer once more.',
             'update': case.update}

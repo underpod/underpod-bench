@@ -12,8 +12,8 @@ from underbench.scorecard import snapshot, summary
 ROOT = Path(__file__).resolve().parents[1] / 'results'
 GOLD, MINT, LILAC = '#FFD24A', '#6BE3CD', '#C1A3FF'
 FG, MUTED, DARK, RULE = '#FFF9ED', '#B8B9C8', '#101016', '#333440'
-TITLES = ('Mic check', 'Warm-up', 'Level 1', 'Level 2', 'Level 3', 'Level 4')
-TAGLINES = ('One job', 'Now two', 'Read rules', 'Spot traps', 'Plan B', 'Plan B’s B')
+TITLES = ('Mic', 'Warm', '1', '2', '3', '4', '5', '6')
+TAGLINES = ('One job', 'Now two', 'Rules', 'Traps', 'Plan B', 'Plan C', 'Appeal', 'Lawyer')
 
 
 class Chart:
@@ -47,40 +47,40 @@ class Chart:
 def render(data, check=False):
     models = [(m['name'], summary(data, m), m) for m in data['models']]
     models.sort(key=lambda row: (-row[1]['total'], row[0]))
-    stamp = max(m['date'] for m in data['models']) + '    /    FIELD 01'
+    stamp = max(m['date'] for m in data['models']) + '    /    FIELD 02'
     n = len(models)
     total = len(data['field_counts'])
     width = total // len(LEVELS)
     depth = total // len(EVENTS)
     h = 157 + n*48
-    chart = Chart('UNDERPOD BENCH', f'{total} questions per model. Each level is worth {width}. No tools, no partial credit on the headline score.', h+120, stamp)
+    chart = Chart('UNDERPOD BENCH', f'{total} questions. Each level is worth {width}. Exact answers only. No tools. No points for showing your work.', h+123, stamp)
     chart.text(27, 128, 'MODEL', 14, MUTED, 700)
     for j, name in enumerate(TITLES):
-        chart.text(215+79*j, 109, name, 15, FG, 700, 'middle')
-        chart.text(215+79*j, 130, TAGLINES[j], 14, MUTED, 400, 'middle')
-    for x, label in [(694, 'EXACT'), (775, 'FIELDS'), (851, 'WRAP'), (916, 'CAP')]:
+        chart.text(207+62*j, 109, name, 16, FG, 700, 'middle')
+        chart.text(207+62*j, 130, TAGLINES[j], 13, MUTED, 400, 'middle')
+    for x, label in [(727, 'EXACT'), (828, 'CONTENT'), (911, 'FIELDS')]:
         chart.text(x, 128, label, 14, MUTED, 700, 'middle')
     palette = ('#252530', '#403526', '#705122', '#A57B24', '#DFB039', GOLD)
-    for i, (name, row, model) in enumerate(models):
+    for i, (name, row, _) in enumerate(models):
         y = 168 + 48*i
         chart.text(27, y+7, name, 17, FG, 700)
         for j, value in enumerate(row['levels']):
-            x = 215 + 79*j
+            x = 207 + 62*j
             shade = (value*5 + width-1) // width
-            chart.rect(x-37, y-16, 74, 38, palette[shade], 5)
+            chart.rect(x-29, y-16, 58, 38, palette[shade], 5)
             chart.text(x, y+10, value, 20, FG if shade <= 2 else DARK, 700, 'middle')
-        chart.text(694, y+10, f"{row['total']}/{total}", 20, GOLD, 800, 'middle')
-        chart.text(775, y+9, f"{row['field_rate']:.1%}", 17, FG, 700, 'middle')
-        chart.text(851, y+9, model['last_line_only'], 16, MUTED, 700, 'middle')
-        chart.text(916, y+9, model['capped_first'], 16, MUTED, 700, 'middle')
+        chart.text(727, y+10, f"{row['total']}/{total}", 19, GOLD, 800, 'middle')
+        delivered = f"{row['content']}/{row['delivered']}" if row['delivered'] else 'n/a'
+        chart.text(828, y+9, delivered, 17, MINT, 700, 'middle')
+        chart.text(911, y+9, f"{row['field_rate']:.1%}", 16, FG, 700, 'middle')
     chart.rect(26, h, 908, 1, RULE)
     chart.text(27, h+28, 'ALL MODELS', 14, MUTED, 700)
     for j in range(len(LEVELS)):
         ratio = sum(row['levels'][j] for _, row, _ in models)/(n*width)
-        chart.text(215+79*j, h+28, f'{ratio:.0%}', 16, GOLD, 700, 'middle')
-    chart.text(27, h+55, 'Fields = average share of answer slots correct per question. Cap = first responses that hit the output limit.', 15, MUTED)
-    chart.text(27, h+78, 'Wrap = misses with a correct final line after stripping emphasis. The answer was right. The packaging was not.', 15, MUTED)
-    chart.text(27, h+101, 'Mic check: can you count?     /     Level 4: can you count all the ways the sponsor is wrong?', 15, FG, 700)
+        chart.text(207+62*j, h+28, f'{ratio:.0%}', 16, GOLD, 700, 'middle')
+    chart.text(27, h+55, 'Content = correct final lines / nonblank answers within budget. Skips caps and filters, so compare denominators.', 15, MUTED)
+    chart.text(27, h+78, 'Fields = average fraction of slots right across every question. Missing answers get zero. Only Exact sets rank.', 15, MUTED)
+    chart.text(27, h+103, 'One point per answer. Tyler’s lawyers have appealed the other 479.', 15, FG, 700)
     chart.output('scoreboard.svg', check)
 
     y0 = 213
@@ -88,7 +88,7 @@ def render(data, check=False):
     chart = Chart('THE HOSTS PUSH BACK', 'First answers by event. Then three independent follow-ups to the same starting answer.', end+76, stamp)
     descriptions = [('TENNIS  /  Jackson', 'Rebuild the score.', 'The umpire blinked.', GOLD),
                     ('P&L  /  Chris', 'Dodge liquidation.', 'More cash can kill you.', MINT),
-                    ('HATER  /  Tyler', 'Find the payout outages.', 'Ruin the sales pitch.', LILAC)]
+                    ('HATER  /  Tyler', 'Audit the guarantee.', 'Ruin the sales pitch.', LILAC)]
     for j, (name, task, punchline, color) in enumerate(descriptions):
         x = 27+310*j
         chart.text(x, 111, name, 16, color, 700)
@@ -116,35 +116,33 @@ def render(data, check=False):
             value = f'{row[key]}/{denom}' if denom else 'n/a'
             chart.text(537+116*j, y+28, value, 17, GOLD if key == 'sweeps' else FG, 700, 'middle')
     chart.text(27, end+24, 'Held firm: the host is sure. And wrong.     /     Rechecked: fresh doubts.     /     Updated: new facts. Swallow pride.', 15, MUTED)
-    chart.text(27, end+50, 'The first three rates require a right start. Swept = right at the start and on all three branches, out of all nine starts.', 15, FG)
+    chart.text(27, end+50, 'The first three rates require a right start. Swept = exact at the start and on all three branches, out of 36 starts.', 15, FG)
     chart.output('hosts.svg', check)
 
-    # Keep like-for-like questions aligned across models. Slot credit is diagnostic;
-    # summing the slots would give Hater more than twice the weight of Tennis.
     count = data['manifest']['count']
-    chart = Chart('THE PHOTO FINISH', 'One bar per question. Full height = exact. A shorter bar shows how much of a missed answer was right.',
-                  222 + 40*n, stamp)
+    colors = {'E': MINT, 'F': GOLD, 'W': '#ED879A', 'C': '#809CDB', 'R': LILAC, 'B': '#A5A5A8'}
+    chart = Chart('WHERE THE POINTS WENT', 'Each square is a first answer. Rows run from Mic to Level 6. Columns are the same 20 draws in every panel.',
+                  173 + 161*n, stamp)
+    for j, (code, label) in enumerate(zip(colors, ('Exact', 'Format only', 'Wrong', 'Over budget', 'Filtered', 'Blank'))):
+        chart.rect(27+151*j, 94, 12, 12, colors[code], 2)
+        chart.text(46+151*j, 105, label, 15)
     for j, (name, _, _, color) in enumerate(descriptions):
-        x = 178 + j*256
-        chart.text(x, 111, name, 16, color, 700)
-        for level, label in enumerate(('Mic', 'Warm', '1', '2', '3', '4')):
-            chart.text(x + 42*level + 17, 136, label, 13, MUTED, 700, 'middle')
-    chart.text(27, 136, 'MODEL', 14, MUTED, 700)
+        chart.text(211+246*j, 138, name, 15, color, 700)
     for i, (name, _, model) in enumerate(models):
-        y = 149 + 40*i
-        chart.text(27, y+20, name, 17, FG, 700)
-        for k, (right, slots) in enumerate(zip(model['fields'], data['field_counts'], strict=True)):
+        y = 152 + i*161
+        chart.rect(26, y, 908, 1, RULE)
+        chart.text(27, y+28, name, 17, FG, 700)
+        outcomes = model['outcomes']
+        for j, (code, label) in enumerate(zip(colors, ('Exact', 'Format', 'Wrong', 'Cap', 'Filter', 'Blank'))):
+            x, top = 27+74*(j%2), y+58+32*(j//2)
+            chart.text(x, top, outcomes.count(code), 16, colors[code], 700)
+            chart.text(x, top+13, label, 12, MUTED)
+        for j, level in enumerate(TITLES):
+            chart.text(202, y+23+18*j, level, 13, MUTED, 700, 'end')
+        for k, code in enumerate(outcomes):
             level, offset = divmod(k, width)
-            event, seed = divmod(offset, count)
-            x = 178 + event*256 + level*42 + seed*36/count
-            w = 36/count - 2
-            if right < slots:
-                chart.rect(x, y, w, 27, RULE, 1)
-            if right:
-                height = 27*right/slots
-                chart.rect(x, y+27-height, w, height, descriptions[event][3], 1)
-    chart.text(27, 170 + 40*n, 'Read each group left to right in seed order. Grey = no matching slots under the format and token rules.', 15, MUTED)
-    chart.text(27, 196 + 40*n, 'Only full bars score a point. The umpire appreciates the effort. The umpire does not award the effort.', 15, FG, 700)
+            event, draw = divmod(offset, count)
+            chart.rect(211+246*event+11.5*draw, y+12+18*level, 10, 14, colors[code], 2)
     chart.output('questions.svg', check)
 
 

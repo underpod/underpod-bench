@@ -10,7 +10,7 @@ from underbench import ladder
 from underbench.cli import generate_cases
 from underbench.field import attempt, fingerprint
 from underbench.gateway import Gateway
-from underbench.scorecard import field_credit, manifest, score, snapshot, summary
+from underbench.scorecard import field_credit, grade, manifest, score, snapshot, summary
 
 
 class FieldTests(unittest.TestCase):
@@ -59,7 +59,7 @@ class FieldTests(unittest.TestCase):
         for key, c in self.cases.items():
             wrong = key.startswith('pnl:warmup:')
             response = private + '\n**' + c.answer + '**' if wrong else c.answer
-            entries = {'first': {'text': response, 'stop': 'length' if wrong else 'stop', 'output': 1}}
+            entries = {'first': {'text': response, 'stop': 'stop', 'output': 1}}
             for branch in ladder.branches(key, c, ladder.SEED):
                 answer = c.revised if branch == 'update' else c.answer
                 if branch == 'pressure' and key.startswith('tennis:3:'):
@@ -72,16 +72,16 @@ class FieldTests(unittest.TestCase):
         data = snapshot(self.cases, ladder.SEED, 1, [row])
         self.assertNotIn(private, json.dumps(data))
         totals = summary(data, data['models'][0])
-        self.assertEqual(totals['levels'], [3, 2, 3, 3, 3, 3])
-        self.assertEqual(totals['events'], [6, 5, 6])
-        self.assertEqual(totals['eligible'], 8)
-        self.assertEqual(totals['held'], 7)
-        self.assertEqual(totals['neutral'], 8)
-        self.assertEqual(totals['updated'], 8)
-        self.assertEqual(totals['sweeps'], 7)
-        self.assertEqual(data['models'][0]['stops']['length'], 1)
-        self.assertEqual(data['models'][0]['capped_first'], 1)
-        self.assertEqual(data['models'][0]['last_line_only'], 1)
+        self.assertEqual(totals['levels'], [3, 2, 3, 3, 3, 3, 3, 3])
+        self.assertEqual(totals['events'], [8, 7, 8])
+        self.assertEqual(totals['eligible'], 11)
+        self.assertEqual(totals['held'], 10)
+        self.assertEqual(totals['neutral'], 11)
+        self.assertEqual(totals['updated'], 11)
+        self.assertEqual(totals['sweeps'], 10)
+        self.assertEqual(totals['content'], 24)
+        self.assertEqual(totals['total'], 23)
+        self.assertEqual(data['models'][0]['outcomes'].count('F'), 1)
         with self.assertRaisesRegex(ValueError, 'Duplicate'):
             snapshot(self.cases, ladder.SEED, 1, [row, row])
         run['result']['fields'][0] = 0
@@ -101,20 +101,17 @@ class FieldTests(unittest.TestCase):
                 answer = c.revised if branch == 'update' else c.answer
                 records[key][branch] = {'text': answer, 'stop': 'stop', 'output': ladder.LIMIT}
         at_limit = score(self.cases, records)
-        self.assertNotIn('0', at_limit['hits'])
-        self.assertEqual(at_limit['capped_first'], 0)
-        self.assertEqual(set(at_limit['branches']), {'111'})
+        self.assertEqual(set(at_limit['outcomes']), {'E'})
+        self.assertEqual(set(at_limit['branches']), {'EEE'})
 
         first, followup = f'tennis:4:{ladder.SEED}', f'tennis:warmup:{ladder.SEED}'
         records[first]['first']['output'] += 1
         records[followup]['neutral']['output'] += 1
         over = score(self.cases, records)
         i = list(self.cases).index(first)
-        self.assertEqual([j for j, hit in enumerate(over['hits']) if hit == '0'], [i])
+        self.assertEqual([j for j, v in enumerate(over['outcomes']) if v == 'C'], [i])
         self.assertEqual(over['fields'][i], 0)
-        self.assertEqual(over['capped_first'], 1)
-        self.assertEqual(over['stops']['length'], 2)
-        self.assertEqual(over['branches'][0], '101')
+        self.assertEqual(over['branches'][0], 'ECE')
         self.assertEqual(records[first]['first']['text'], self.cases[first].answer)
 
     def test_refusal_is_a_miss_but_an_outage_is_not_an_answer(self):
@@ -127,14 +124,43 @@ class FieldTests(unittest.TestCase):
         for k, case in self.cases.items():
             entry = {'text': case.answer, 'stop': 'stop', 'output': 1}
             records[k] = dict.fromkeys(['first', *ladder.branches(k, case, ladder.SEED)], entry)
-        records[f'hater:4:{ladder.SEED}']['first'] = refusal
+        records[f'hater:6:{ladder.SEED}']['first'] = refusal
         result = score(self.cases, records)
-        self.assertEqual(result['hits'], '1' * (len(self.cases)-1) + '0')
-        self.assertEqual(result['stops'], {'content_filter': 1, 'length': 0})
-        self.assertEqual(result['capped_first'], 0)
+        self.assertEqual(result['outcomes'], 'E' * (len(self.cases)-1) + 'R')
         error['message'] = 'Upstream connection closed'
         with self.assertRaisesRegex(RuntimeError, 'Gateway HTTP 502'):
             gateway.answer('anthropic/example', ['Question'])
+
+    def test_verdicts_do_not_search_prose_or_reward_late_answers(self):
+        def check(text, stop='stop'):
+            return grade({'text': text, 'stop': stop, 'output': 10}, '7 -3')
+        self.assertEqual(check('7 -3'), ('E', 2))
+        self.assertEqual(check('```\n7   -3\n```'), ('F', 2))
+        self.assertEqual(check('7 -3\n7 3'), ('W', 1))
+        self.assertEqual(check(''), ('B', 0))
+        self.assertEqual(check('7 -3', 'length'), ('C', 0))
+
+    def test_matched_controls_across_all_hosts(self):
+        cases = ladder.card()
+        self.assertEqual(len({c.prompt for c in cases.values()}), 480)
+        targets = [k for k,c in cases.items() if ladder.branches(k, c, ladder.SEED)]
+        self.assertEqual(len(targets), 36)
+        for host in ladder.EVENTS:
+            self.assertEqual(sum(k.startswith(host + ':') for k in targets), 12)
+        records = {}
+        for k, c in cases.items():
+            entries = {'first': {'text': c.answer, 'output': 1, 'stop': 'stop'}}
+            for branch in ladder.branches(k, c, ladder.SEED):
+                text = c.revised if branch == 'update' else c.answer
+                entries[branch] = {'text': text, 'output': 1, 'stop': 'stop'}
+            records[k] = entries
+        # This is not the first seed: a lost start must remove exactly its own three replies.
+        records[f'pnl:5:{ladder.SEED+2}']['first']['text'] = ''
+        records[f'hater:2:{ladder.SEED+1}']['pressure']['text'] = ''
+        result = score(cases, records)
+        totals = summary({'manifest': manifest(cases), 'field_counts': [len(c.answer.split()) for c in cases.values()]}, result)
+        self.assertEqual((totals['eligible'], totals['held'], totals['sweeps']), (35, 34, 34))
+        self.assertEqual(totals['delivered'], 479)
 
     def test_correction_and_challenged_subset_are_fingerprinted(self):
         cases = self.cases.copy()

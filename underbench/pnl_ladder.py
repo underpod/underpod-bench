@@ -6,7 +6,7 @@ from .pnl_pro import _bands, _safe, _tape
 
 
 def _mic(rng):
-    buy, sell, corrected = rng.sample(range(1, 21), 3)
+    buy, sell, corrected = rng.sample(range(1, 101), 3)
     return Case(
         prompt=f"Chris: I bought one coin for ${buy} and sold it for ${sell}. No fees. "
         "The screenshot is already cropped. What's my profit (sell minus buy)?\n"

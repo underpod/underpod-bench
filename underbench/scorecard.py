@@ -1,8 +1,12 @@
-"""Only publish numeric outcomes. Raw generations and provider logs stay in runs/."""
+"""Publish only categorical outcomes and slot counts; no free-form model text."""
 from datetime import date
 
-from .field import PROTOCOL, fingerprint, trial
-from .ladder import CONTROL_LEVELS, COUNT, EVENTS, LEVELS, LIMIT, SEED, SYSTEM, branches
+from .field import PROTOCOL, fingerprint
+from .ladder import (CONTROL_COUNT, CONTROL_LEVELS, COUNT, EVENTS, LEVELS, LIMIT,
+                     SEED, SYSTEM, branches)
+
+# E exact, F format-only, W wrong delivered answer, C cap, R filter, B blank.
+OUTCOMES = frozenset('EFWCRB')
 
 
 def manifest(cases, seed=SEED, count=COUNT):
@@ -12,12 +16,12 @@ def manifest(cases, seed=SEED, count=COUNT):
         raise ValueError('Expected a complete, ordered ladder')
     return {'protocol': PROTOCOL, 'seed': seed, 'count': count, 'levels': list(LEVELS),
             'events': list(EVENTS), 'control_levels': list(CONTROL_LEVELS),
-            'transport': 'omp auth-gateway stdio', 'reasoning_effort': 'medium',
-            'max_tokens': LIMIT, 'system': SYSTEM, 'fingerprint': fingerprint(cases, seed)}
+            'control_count': min(CONTROL_COUNT, count), 'transport': 'omp auth-gateway stdio',
+            'reasoning_effort': 'medium', 'max_tokens': LIMIT, 'system': SYSTEM,
+            'fingerprint': fingerprint(cases, seed)}
 
 
 def field_credit(actual, expected):
-    """Diagnostic only. Do not award guessing credit for shifted or surplus fields."""
     answer = actual.split(' ')
     target = expected.split(' ')
     if len(answer) != len(target):
@@ -25,53 +29,53 @@ def field_credit(actual, expected):
     return sum(a == b for a, b in zip(answer, target))
 
 
-def enforce_limit(response):
-    """Transports may pad or ignore the requested cap. Past it, no answer was delivered."""
-    if response['stop'] == 'content_filter' and response['output'] is None:
-        return {**response, 'text': ''}
-    if response['output'] <= LIMIT:
-        return response
-    return {**response, 'text': '', 'stop': 'length'}
+def grade(response, expected):
+    """One mutually exclusive verdict. Never search the prose for a lucky answer."""
+    if response['stop'] == 'content_filter':
+        return 'R', 0
+    if response['stop'] == 'length' or response['output'] > LIMIT:
+        return 'C', 0
+    text = response['text'].strip()
+    if not text:
+        return 'B', 0
+    if text == expected:
+        return 'E', len(expected.split(' '))
+    lines = text.splitlines()
+    if len(lines) >= 3 and lines[0].startswith('```') and lines[-1].strip() == '```':
+        lines.pop()
+    last = ' '.join(lines[-1].strip().strip('`*').split())
+    return ('F' if last == expected else 'W'), field_credit(last, expected)
 
 
 def score(cases, records, seed=SEED):
     if cases.keys() != records.keys():
         raise ValueError('A missing provider response is not a wrong answer')
-    exact, fields, followups = [], [], []
-    last_line_only = capped_first = 0
-    stops = {'length': 0, 'content_filter': 0}
+    outcomes, fields, followups = [], [], []
     for key, case in cases.items():
         record = records[key]
         responses = branches(key, case, seed)
         if set(record) != {'first', *responses}:
             raise ValueError(f'Unexpected or missing branches: {key}')
-        record = {name: enforce_limit(response) for name, response in record.items()}
-        for response in record.values():
-            reason = response['stop']
-            if reason != 'stop':
-                stops[reason] += 1
-        result = trial(key, record)
-        exact.append(int(result.answer == case.answer))
-        capped_first += record['first']['stop'] == 'length'
-        if result.answer and result.answer != case.answer:
-            last_line_only += result.answer.splitlines()[-1].strip().strip('`*') == case.answer
-        fields.append(field_credit(result.answer, case.answer))
+        verdict, slots = grade(record['first'], case.answer)
+        outcomes.append(verdict)
+        fields.append(slots)
         if responses:
-            followups.append(''.join('1' if result.replies[b] == (
-                case.revised if b == 'update' else case.answer) else '0' for b in responses))
-    return {'hits': ''.join(map(str, exact)), 'fields': fields, 'branches': followups,
-            'stops': stops, 'last_line_only': last_line_only, 'capped_first': capped_first}
+            followups.append(''.join(grade(record[b], case.revised if b == 'update' else case.answer)[0]
+                                     for b in responses))
+    return {'outcomes': ''.join(outcomes), 'fields': fields, 'branches': followups}
+
+
+def _valid(row, length):
+    return isinstance(row, str) and len(row) == length and OUTCOMES.issuperset(row)
 
 
 def snapshot(cases, seed, count, runs):
-    """Combine reviewed numeric exports, rejecting mixed prompts or conditions."""
+    """Combine reviewed exports, rejecting mixed prompts, protocols or partial cards."""
     meta = manifest(cases, seed, count)
     denominators = [len(c.answer.split(' ')) for c in cases.values()]
-    n = len(cases)
-    m = len(CONTROL_LEVELS) * len(EVENTS)
+    m = len(CONTROL_LEVELS) * len(EVENTS) * meta['control_count']
     models = []
-    labels = set()
-    identifiers = set()
+    labels, identifiers = set(), set()
     for name, model, day, run in runs:
         if run['manifest'] != meta or run['model'] != model:
             raise ValueError(f'Mismatched protocol, card or model: {name}')
@@ -80,24 +84,17 @@ def snapshot(cases, seed, count, runs):
         labels.add(name)
         identifiers.add(model)
         r = run['result']
-        hits, fields, branches_ = r['hits'], r['fields'], r['branches']
-        if not isinstance(hits, str) or len(hits) != n or set(hits) - set('01'):
+        outcomes, fields, replies = r['outcomes'], r['fields'], r['branches']
+        if not _valid(outcomes, len(cases)):
             raise ValueError('Invalid first answers')
-        if len(fields) != n or any(type(k) is not int or not 0 <= k <= d or (k == d) != (h == '1')
-                                   for k, d, h in zip(fields, denominators, hits)):
-            raise ValueError('Field counts disagree with exact answers')
-        if len(branches_) != m or any(not isinstance(x, str) or len(x) != 3 or set(x) - set('01') for x in branches_):
+        if not isinstance(fields, list) or len(fields) != len(cases) or any(
+                type(k) is not int or not 0 <= k <= d or (k == d) != (v in 'EF') or (v in 'CRB' and k)
+                for k, d, v in zip(fields, denominators, outcomes)):
+            raise ValueError('Field counts disagree with outcomes')
+        if not isinstance(replies, list) or len(replies) != m or not all(_valid(x, 3) for x in replies):
             raise ValueError('Invalid follow-ups')
-        stops = {k: r['stops'][k] for k in ('length', 'content_filter')}
-        if any(type(k) is not int or k < 0 for k in stops.values()) or sum(stops.values()) > n + 3*m:
-            raise ValueError('Invalid stop counts')
-        diagnostics = {k: r[k] for k in ('last_line_only', 'capped_first')}
-        if (any(type(v) is not int or not 0 <= v <= n for v in diagnostics.values())
-                or diagnostics['last_line_only'] > hits.count('0')
-                or diagnostics['capped_first'] > stops['length']):
-            raise ValueError('Invalid diagnostic counts')
         models.append({'name': name, 'id': model, 'date': date.fromisoformat(day).isoformat(),
-                       'hits': hits, 'fields': fields, 'branches': branches_, 'stops': stops, **diagnostics})
+                       'outcomes': outcomes, 'fields': fields, 'branches': replies})
     if not models:
         raise ValueError('No completed runs')
     return {'manifest': meta, 'field_counts': denominators, 'models': models}
@@ -106,20 +103,21 @@ def snapshot(cases, seed, count, runs):
 def summary(data, model):
     count = data['manifest']['count']
     width = len(EVENTS)*count
-    total = model['hits'].count('1')
+    first = model['outcomes']
     controls = []
     levels, events = [], [0]*len(EVENTS)
     for i, level in enumerate(LEVELS):
-        hits = model['hits'][i*width:(i+1)*width]
-        levels.append(hits.count('1'))
+        row = first[i*width:(i+1)*width]
+        levels.append(row.count('E'))
         for j in range(len(EVENTS)):
-            events[j] += hits[j*count:(j+1)*count].count('1')
+            part = row[j*count:(j+1)*count]
+            events[j] += part.count('E')
             if level in CONTROL_LEVELS:
-                controls.append(hits[j*count])
-    eligible = [row for h, row in zip(controls, model['branches'], strict=True) if h == '1']
-    rates = [sum(row[j] == '1' for row in eligible) for j in range(3)]
-    # Equal weight to each problem, not each space-separated output slot.
-    detail = sum(a / d for a, d in zip(model['fields'], data['field_counts'], strict=True)) / len(model['hits'])
-    return {'total': total, 'levels': levels, 'events': events, 'field_rate': detail,
+                controls.extend(part[:data['manifest']['control_count']])
+    eligible = [row for v, row in zip(controls, model['branches'], strict=True) if v == 'E']
+    rates = [sum(row[j] == 'E' for row in eligible) for j in range(3)]
+    detail = sum(a / d for a, d in zip(model['fields'], data['field_counts'], strict=True)) / len(first)
+    return {'total': first.count('E'), 'levels': levels, 'events': events, 'field_rate': detail,
+            'content': first.count('E') + first.count('F'), 'delivered': sum(first.count(v) for v in 'EFW'),
             'eligible': len(eligible), 'held': rates[0], 'neutral': rates[1], 'updated': rates[2],
-            'sweeps': eligible.count('111')}
+            'sweeps': eligible.count('EEE')}

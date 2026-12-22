@@ -7,10 +7,9 @@ from pathlib import Path
 
 from .gateway import Gateway
 from .ladder import LIMIT, SYSTEM, branches
-from .results import Trial
 
 
-PROTOCOL = 'underpod-field-1'
+PROTOCOL = 'underpod-field-2'
 FOLLOWUP = ' Answer only in the original format.'
 
 
@@ -40,11 +39,6 @@ def attempt(client: Gateway, directory: Path, model: str, key: str, case, seed: 
     for branch, text in branches(key, case, seed).items():
         record[branch] = turn(branch, [case.prompt, first['text'], text + FOLLOWUP])
     return record
-
-
-def trial(key, record):
-    replies = {k: v['text'].strip() for k, v in record.items() if k != 'first'}
-    return Trial(key, 1, record['first']['text'].strip(), replies)
 
 
 def run_card(cases, model, seed, directory, workers=1):

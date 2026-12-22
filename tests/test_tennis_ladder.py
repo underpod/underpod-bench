@@ -59,7 +59,8 @@ class TennisLadderTests(unittest.TestCase):
                         tally = dict(zip("AB", start))
                         for player in winners:
                             tally[player] = advance[tally[player]]
-                        return f"{tally['A']}-{tally['B']}"
+                        games = re.search(r"Games stand at (\d+-\d+)", case.prompt)[1]
+                        return f"{games} {tally['A']}-{tally['B']}"
 
                     if level == "mic":
                         winners = re.search(r"([AB]) wins one point", case.prompt)[1]

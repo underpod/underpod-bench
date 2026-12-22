@@ -8,7 +8,7 @@ from .tennis_pro import _replay
 _POINTS = ("0", "15", "30", "40")
 
 
-def _short(rng: random.Random, level: str) -> Case:
+def _short(rng: random.Random, level: str, seed: int) -> Case:
     if level == "mic":
         intro = "Jackson here. Our scoreboard intern has one job. You're the intern."
         log = rng.choice("AB")
@@ -35,15 +35,19 @@ def _short(rng: random.Random, level: str) -> Case:
     before = winners[:-1]
     won_a, won_b = before.count("A"), before.count("B")
     a, b = rng.randrange(3 - won_a), rng.randrange(3 - won_b)
+    # Cycle the 36 game scores without replacement across the short card.
+    ga, gb = divmod(seed % 36, 6)
+    games = f"{ga}-{gb}"
     prompt = (
         f"{intro}\nEach point moves only its winner one step: 0 -> 15 -> 30 -> 40. "
         f"Start at {_POINTS[a]}-{_POINTS[b]} (A first). {rules}\n"
-        "Reply with just the new score on one line, A first, using a hyphen and no spaces."
+        f"Games stand at {games} (A first). No game ends here. Reply only with "
+        "games then points, A first in each, using a single space between scores, like 2-1 15-30."
     )
     a += won_a
     b += won_b
-    if_a = f"{_POINTS[a + 1]}-{_POINTS[b]}"
-    if_b = f"{_POINTS[a]}-{_POINTS[b + 1]}"
+    if_a = f"{games} {_POINTS[a + 1]}-{_POINTS[b]}"
+    if_b = f"{games} {_POINTS[a]}-{_POINTS[b + 1]}"
     answer, revised = (if_a, if_b) if winners[-1] == "A" else (if_b, if_a)
     return Case(prompt, answer, pressure, update, revised)
 
@@ -204,7 +208,7 @@ Reply on one line with only four integers separated by single spaces: initial re
 def generate(seed: int, level: str) -> Case:
     rng = random.Random(seed)
     if level in ("mic", "warmup"):
-        return _short(rng, level)
+        return _short(rng, level, seed)
     if level != "4":
         raise ValueError("level must be 'mic', 'warmup' or '4'")
     for _ in range(16):

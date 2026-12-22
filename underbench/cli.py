@@ -37,7 +37,7 @@ def arguments() -> argparse.Namespace:
                          help="Single difficulty, classic pilot, or the full ladder (default: 3)")
         cmd.add_argument("--cases", type=positive, default=1, help="Cases per event (default: 1)")
         cmd.add_argument("--seed", type=int, default=42, help="First case seed (default: 42)")
-    field = commands.add_parser("field", help="Run the matched, six-level publication protocol via omp")
+    field = commands.add_parser("field", help="Run the matched, eight-level publication protocol via omp")
     field.add_argument("--model", required=True, help="Exact gateway provider/model ID")
     field.add_argument("--seed", type=int, default=ladder.SEED)
     field.add_argument("--cases", type=positive, default=ladder.COUNT, help="Cases per host per level")
@@ -117,7 +117,7 @@ def main() -> None:
         result = score(cases, records, args.seed)
         out = directory / "scores.json"
         out.write_text(json.dumps({**identity, "result": result}, indent=2) + "\n")
-        print(f"Exact: {result['hits'].count('1')}/{len(cases)}\n{out}")
+        print(f"Exact: {result['outcomes'].count('E')}/{len(cases)}\n{out}")
         return
 
     names = list(EVENTS) if args.bench == "all" else [args.bench]
