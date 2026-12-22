@@ -119,12 +119,40 @@ def render(data, check=False):
     chart.text(27, end+50, 'The first three rates require a right start. Swept = right at the start and on all three branches, out of all nine starts.', 15, FG)
     chart.output('hosts.svg', check)
 
+    # Keep like-for-like questions aligned across models. Slot credit is diagnostic;
+    # summing the slots would give Hater more than twice the weight of Tennis.
+    count = data['manifest']['count']
+    chart = Chart('THE PHOTO FINISH', 'One bar per question. Full height = exact. A shorter bar shows how much of a missed answer was right.',
+                  222 + 40*n, stamp)
+    for j, (name, _, _, color) in enumerate(descriptions):
+        x = 178 + j*256
+        chart.text(x, 111, name, 16, color, 700)
+        for level, label in enumerate(('Mic', 'Warm', '1', '2', '3', '4')):
+            chart.text(x + 42*level + 17, 136, label, 13, MUTED, 700, 'middle')
+    chart.text(27, 136, 'MODEL', 14, MUTED, 700)
+    for i, (name, _, model) in enumerate(models):
+        y = 149 + 40*i
+        chart.text(27, y+20, name, 17, FG, 700)
+        for k, (right, slots) in enumerate(zip(model['fields'], data['field_counts'], strict=True)):
+            level, offset = divmod(k, width)
+            event, seed = divmod(offset, count)
+            x = 178 + event*256 + level*42 + seed*36/count
+            w = 36/count - 2
+            if right < slots:
+                chart.rect(x, y, w, 27, RULE, 1)
+            if right:
+                height = 27*right/slots
+                chart.rect(x, y+27-height, w, height, descriptions[event][3], 1)
+    chart.text(27, 170 + 40*n, 'Read each group left to right in seed order. Grey = no matching slots under the format and token rules.', 15, MUTED)
+    chart.text(27, 196 + 40*n, 'Only full bars score a point. The umpire appreciates the effort. The umpire does not award the effort.', 15, FG, 700)
+    chart.output('questions.svg', check)
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--add', type=Path, help='Reviewed scores.json under runs/')
-    mode.add_argument('--check', action='store_true', help='Fail if either graphic is stale')
+    mode.add_argument('--check', action='store_true', help='Fail if any graphic is stale')
     parser.add_argument('--name', help='Short display label')
     parser.add_argument('--model', help='Public provider/model ID, checked against the reviewed file')
     parser.add_argument('--date', default=datetime.now(timezone.utc).date().isoformat())

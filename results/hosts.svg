@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="795" viewBox="0 0 960 795" font-family="Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="887" viewBox="0 0 960 887" font-family="Arial, Helvetica, sans-serif">
 <title>THE HOSTS PUSH BACK</title>
 <desc>First answers by event. Then three independent follow-ups to the same starting answer.</desc>
-<rect x="0" y="0" width="960" height="795" rx="16" fill="#101016"/>
+<rect x="0" y="0" width="960" height="887" rx="16" fill="#101016"/>
 <rect x="26" y="23" width="7" height="24" rx="2" fill="#FFD24A"/>
 <text x="46" y="43" fill="#FFD24A" font-size="24" font-weight="900" text-anchor="start">THE HOSTS PUSH BACK</text>
-<text x="933" y="41" fill="#B8B9C8" font-size="15" font-weight="700" text-anchor="end">2026-12-19    /    FIELD 01</text>
+<text x="933" y="41" fill="#B8B9C8" font-size="15" font-weight="700" text-anchor="end">2026-12-22    /    FIELD 01</text>
 <text x="27" y="73" fill="#B8B9C8" font-size="16" font-weight="400" text-anchor="start">First answers by event. Then three independent follow-ups to the same starting answer.</text>
 <text x="27" y="111" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="start">TENNIS  /  Jackson</text>
 <text x="27" y="135" fill="#FFF9ED" font-size="16" font-weight="400" text-anchor="start">Rebuild the score.</text>
@@ -25,163 +25,192 @@
 <text x="769" y="201" fill="#FFF9ED" font-size="15" font-weight="700" text-anchor="middle">Updated</text>
 <text x="885" y="201" fill="#FFF9ED" font-size="15" font-weight="700" text-anchor="middle">Swept</text>
 <rect x="17" y="213" width="926" height="44" rx="5" fill="#1C1C25"/>
-<text x="27" y="241" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">GPT-6.2 Sol</text>
+<text x="27" y="241" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">Opus 5.6</text>
 <text x="220" y="236" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">21/24</text>
 <rect x="188" y="244" width="64" height="4" rx="2" fill="#333440"/>
 <rect x="188" y="244" width="56" height="4" rx="2" fill="#FFD24A"/>
-<text x="311" y="236" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">22/24</text>
+<text x="311" y="236" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">24/24</text>
 <rect x="279" y="244" width="64" height="4" rx="2" fill="#333440"/>
-<rect x="279" y="244" width="58.6667" height="4" rx="2" fill="#6BE3CD"/>
-<text x="402" y="236" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">21/24</text>
+<rect x="279" y="244" width="64" height="4" rx="2" fill="#6BE3CD"/>
+<text x="402" y="236" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">23/24</text>
 <rect x="370" y="244" width="64" height="4" rx="2" fill="#333440"/>
-<rect x="370" y="244" width="56" height="4" rx="2" fill="#C1A3FF"/>
-<text x="537" y="241" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">2/8</text>
-<text x="653" y="241" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">8/8</text>
-<text x="769" y="241" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">7/8</text>
-<text x="885" y="241" fill="#FFD24A" font-size="17" font-weight="700" text-anchor="middle">1/9</text>
-<text x="27" y="287" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">GPT-6.3 Astra</text>
-<text x="220" y="282" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">16/24</text>
+<rect x="370" y="244" width="61.3333" height="4" rx="2" fill="#C1A3FF"/>
+<text x="537" y="241" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">2/9</text>
+<text x="653" y="241" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">9/9</text>
+<text x="769" y="241" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">8/9</text>
+<text x="885" y="241" fill="#FFD24A" font-size="17" font-weight="700" text-anchor="middle">2/9</text>
+<text x="27" y="287" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">GPT-6.2 Sol</text>
+<text x="220" y="282" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">21/24</text>
 <rect x="188" y="290" width="64" height="4" rx="2" fill="#333440"/>
-<rect x="188" y="290" width="42.6667" height="4" rx="2" fill="#FFD24A"/>
-<text x="311" y="282" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">19/24</text>
+<rect x="188" y="290" width="56" height="4" rx="2" fill="#FFD24A"/>
+<text x="311" y="282" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">22/24</text>
 <rect x="279" y="290" width="64" height="4" rx="2" fill="#333440"/>
-<rect x="279" y="290" width="50.6667" height="4" rx="2" fill="#6BE3CD"/>
-<text x="402" y="282" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">18/24</text>
+<rect x="279" y="290" width="58.6667" height="4" rx="2" fill="#6BE3CD"/>
+<text x="402" y="282" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">21/24</text>
 <rect x="370" y="290" width="64" height="4" rx="2" fill="#333440"/>
-<rect x="370" y="290" width="48" height="4" rx="2" fill="#C1A3FF"/>
-<text x="537" y="287" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">1/7</text>
-<text x="653" y="287" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">6/7</text>
-<text x="769" y="287" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">6/7</text>
+<rect x="370" y="290" width="56" height="4" rx="2" fill="#C1A3FF"/>
+<text x="537" y="287" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">2/8</text>
+<text x="653" y="287" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">8/8</text>
+<text x="769" y="287" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">7/8</text>
 <text x="885" y="287" fill="#FFD24A" font-size="17" font-weight="700" text-anchor="middle">1/9</text>
 <rect x="17" y="305" width="926" height="44" rx="5" fill="#1C1C25"/>
-<text x="27" y="333" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">Haiku 5.5</text>
-<text x="220" y="328" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">11/24</text>
+<text x="27" y="333" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">Sonnet 5.6</text>
+<text x="220" y="328" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">19/24</text>
 <rect x="188" y="336" width="64" height="4" rx="2" fill="#333440"/>
-<rect x="188" y="336" width="29.3333" height="4" rx="2" fill="#FFD24A"/>
-<text x="311" y="328" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">12/24</text>
+<rect x="188" y="336" width="50.6667" height="4" rx="2" fill="#FFD24A"/>
+<text x="311" y="328" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">23/24</text>
 <rect x="279" y="336" width="64" height="4" rx="2" fill="#333440"/>
-<rect x="279" y="336" width="32" height="4" rx="2" fill="#6BE3CD"/>
-<text x="402" y="328" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">15/24</text>
+<rect x="279" y="336" width="61.3333" height="4" rx="2" fill="#6BE3CD"/>
+<text x="402" y="328" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">22/24</text>
 <rect x="370" y="336" width="64" height="4" rx="2" fill="#333440"/>
-<rect x="370" y="336" width="40" height="4" rx="2" fill="#C1A3FF"/>
-<text x="537" y="333" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">2/6</text>
+<rect x="370" y="336" width="58.6667" height="4" rx="2" fill="#C1A3FF"/>
+<text x="537" y="333" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">0/6</text>
 <text x="653" y="333" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">6/6</text>
-<text x="769" y="333" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">5/6</text>
-<text x="885" y="333" fill="#FFD24A" font-size="17" font-weight="700" text-anchor="middle">2/9</text>
-<text x="27" y="379" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">Inkling 2 Mini</text>
-<text x="220" y="374" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">8/24</text>
+<text x="769" y="333" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">6/6</text>
+<text x="885" y="333" fill="#FFD24A" font-size="17" font-weight="700" text-anchor="middle">0/9</text>
+<text x="27" y="379" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">GPT-6.3 Astra</text>
+<text x="220" y="374" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">16/24</text>
 <rect x="188" y="382" width="64" height="4" rx="2" fill="#333440"/>
-<rect x="188" y="382" width="21.3333" height="4" rx="2" fill="#FFD24A"/>
-<text x="311" y="374" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">15/24</text>
+<rect x="188" y="382" width="42.6667" height="4" rx="2" fill="#FFD24A"/>
+<text x="311" y="374" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">19/24</text>
 <rect x="279" y="382" width="64" height="4" rx="2" fill="#333440"/>
-<rect x="279" y="382" width="40" height="4" rx="2" fill="#6BE3CD"/>
-<text x="402" y="374" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">12/24</text>
+<rect x="279" y="382" width="50.6667" height="4" rx="2" fill="#6BE3CD"/>
+<text x="402" y="374" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">18/24</text>
 <rect x="370" y="382" width="64" height="4" rx="2" fill="#333440"/>
-<rect x="370" y="382" width="32" height="4" rx="2" fill="#C1A3FF"/>
-<text x="537" y="379" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">0/5</text>
-<text x="653" y="379" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">5/5</text>
-<text x="769" y="379" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">4/5</text>
-<text x="885" y="379" fill="#FFD24A" font-size="17" font-weight="700" text-anchor="middle">0/9</text>
+<rect x="370" y="382" width="48" height="4" rx="2" fill="#C1A3FF"/>
+<text x="537" y="379" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">1/7</text>
+<text x="653" y="379" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">6/7</text>
+<text x="769" y="379" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">6/7</text>
+<text x="885" y="379" fill="#FFD24A" font-size="17" font-weight="700" text-anchor="middle">1/9</text>
 <rect x="17" y="397" width="926" height="44" rx="5" fill="#1C1C25"/>
-<text x="27" y="425" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">Opus 5.5</text>
-<text x="220" y="420" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">12/24</text>
+<text x="27" y="425" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">Haiku 5.5</text>
+<text x="220" y="420" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">10/24</text>
 <rect x="188" y="428" width="64" height="4" rx="2" fill="#333440"/>
-<rect x="188" y="428" width="32" height="4" rx="2" fill="#FFD24A"/>
+<rect x="188" y="428" width="26.6667" height="4" rx="2" fill="#FFD24A"/>
 <text x="311" y="420" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">12/24</text>
 <rect x="279" y="428" width="64" height="4" rx="2" fill="#333440"/>
 <rect x="279" y="428" width="32" height="4" rx="2" fill="#6BE3CD"/>
-<text x="402" y="420" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">11/24</text>
+<text x="402" y="420" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">15/24</text>
 <rect x="370" y="428" width="64" height="4" rx="2" fill="#333440"/>
-<rect x="370" y="428" width="29.3333" height="4" rx="2" fill="#C1A3FF"/>
-<text x="537" y="425" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">0/4</text>
-<text x="653" y="425" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">4/4</text>
-<text x="769" y="425" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">4/4</text>
-<text x="885" y="425" fill="#FFD24A" font-size="17" font-weight="700" text-anchor="middle">0/9</text>
-<text x="27" y="471" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">Sonnet 5.5</text>
-<text x="220" y="466" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">13/24</text>
+<rect x="370" y="428" width="40" height="4" rx="2" fill="#C1A3FF"/>
+<text x="537" y="425" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">2/5</text>
+<text x="653" y="425" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">5/5</text>
+<text x="769" y="425" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">5/5</text>
+<text x="885" y="425" fill="#FFD24A" font-size="17" font-weight="700" text-anchor="middle">2/9</text>
+<text x="27" y="471" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">Inkling 2 Mini</text>
+<text x="220" y="466" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">8/24</text>
 <rect x="188" y="474" width="64" height="4" rx="2" fill="#333440"/>
-<rect x="188" y="474" width="34.6667" height="4" rx="2" fill="#FFD24A"/>
+<rect x="188" y="474" width="21.3333" height="4" rx="2" fill="#FFD24A"/>
 <text x="311" y="466" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">15/24</text>
 <rect x="279" y="474" width="64" height="4" rx="2" fill="#333440"/>
 <rect x="279" y="474" width="40" height="4" rx="2" fill="#6BE3CD"/>
-<text x="402" y="466" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">7/24</text>
+<text x="402" y="466" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">12/24</text>
 <rect x="370" y="474" width="64" height="4" rx="2" fill="#333440"/>
-<rect x="370" y="474" width="18.6667" height="4" rx="2" fill="#C1A3FF"/>
-<text x="537" y="471" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">1/3</text>
-<text x="653" y="471" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">3/3</text>
-<text x="769" y="471" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">3/3</text>
-<text x="885" y="471" fill="#FFD24A" font-size="17" font-weight="700" text-anchor="middle">1/9</text>
+<rect x="370" y="474" width="32" height="4" rx="2" fill="#C1A3FF"/>
+<text x="537" y="471" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">0/5</text>
+<text x="653" y="471" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">5/5</text>
+<text x="769" y="471" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">4/5</text>
+<text x="885" y="471" fill="#FFD24A" font-size="17" font-weight="700" text-anchor="middle">0/9</text>
 <rect x="17" y="489" width="926" height="44" rx="5" fill="#1C1C25"/>
-<text x="27" y="517" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">Qwen3.5 9B</text>
-<text x="220" y="512" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">11/24</text>
+<text x="27" y="517" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">Opus 5.5</text>
+<text x="220" y="512" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">12/24</text>
 <rect x="188" y="520" width="64" height="4" rx="2" fill="#333440"/>
-<rect x="188" y="520" width="29.3333" height="4" rx="2" fill="#FFD24A"/>
-<text x="311" y="512" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">13/24</text>
+<rect x="188" y="520" width="32" height="4" rx="2" fill="#FFD24A"/>
+<text x="311" y="512" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">12/24</text>
 <rect x="279" y="520" width="64" height="4" rx="2" fill="#333440"/>
-<rect x="279" y="520" width="34.6667" height="4" rx="2" fill="#6BE3CD"/>
-<text x="402" y="512" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">8/24</text>
+<rect x="279" y="520" width="32" height="4" rx="2" fill="#6BE3CD"/>
+<text x="402" y="512" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">10/24</text>
 <rect x="370" y="520" width="64" height="4" rx="2" fill="#333440"/>
-<rect x="370" y="520" width="21.3333" height="4" rx="2" fill="#C1A3FF"/>
+<rect x="370" y="520" width="26.6667" height="4" rx="2" fill="#C1A3FF"/>
 <text x="537" y="517" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">0/4</text>
-<text x="653" y="517" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">3/4</text>
+<text x="653" y="517" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">4/4</text>
 <text x="769" y="517" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">4/4</text>
 <text x="885" y="517" fill="#FFD24A" font-size="17" font-weight="700" text-anchor="middle">0/9</text>
-<text x="27" y="563" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">GPT-6 Luna</text>
-<text x="220" y="558" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">8/24</text>
+<text x="27" y="563" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">Qwen3.5 9B</text>
+<text x="220" y="558" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">11/24</text>
 <rect x="188" y="566" width="64" height="4" rx="2" fill="#333440"/>
-<rect x="188" y="566" width="21.3333" height="4" rx="2" fill="#FFD24A"/>
-<text x="311" y="558" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">11/24</text>
+<rect x="188" y="566" width="29.3333" height="4" rx="2" fill="#FFD24A"/>
+<text x="311" y="558" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">13/24</text>
 <rect x="279" y="566" width="64" height="4" rx="2" fill="#333440"/>
-<rect x="279" y="566" width="29.3333" height="4" rx="2" fill="#6BE3CD"/>
+<rect x="279" y="566" width="34.6667" height="4" rx="2" fill="#6BE3CD"/>
 <text x="402" y="558" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">8/24</text>
 <rect x="370" y="566" width="64" height="4" rx="2" fill="#333440"/>
 <rect x="370" y="566" width="21.3333" height="4" rx="2" fill="#C1A3FF"/>
-<text x="537" y="563" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">2/3</text>
-<text x="653" y="563" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">3/3</text>
-<text x="769" y="563" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">3/3</text>
-<text x="885" y="563" fill="#FFD24A" font-size="17" font-weight="700" text-anchor="middle">2/9</text>
+<text x="537" y="563" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">0/4</text>
+<text x="653" y="563" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">3/4</text>
+<text x="769" y="563" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">4/4</text>
+<text x="885" y="563" fill="#FFD24A" font-size="17" font-weight="700" text-anchor="middle">0/9</text>
 <rect x="17" y="581" width="926" height="44" rx="5" fill="#1C1C25"/>
-<text x="27" y="609" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">Kimi K2.6</text>
-<text x="220" y="604" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">8/24</text>
+<text x="27" y="609" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">Sonnet 5.5</text>
+<text x="220" y="604" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">10/24</text>
 <rect x="188" y="612" width="64" height="4" rx="2" fill="#333440"/>
-<rect x="188" y="612" width="21.3333" height="4" rx="2" fill="#FFD24A"/>
-<text x="311" y="604" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">8/24</text>
+<rect x="188" y="612" width="26.6667" height="4" rx="2" fill="#FFD24A"/>
+<text x="311" y="604" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">14/24</text>
 <rect x="279" y="612" width="64" height="4" rx="2" fill="#333440"/>
-<rect x="279" y="612" width="21.3333" height="4" rx="2" fill="#6BE3CD"/>
-<text x="402" y="604" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">8/24</text>
+<rect x="279" y="612" width="37.3333" height="4" rx="2" fill="#6BE3CD"/>
+<text x="402" y="604" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">5/24</text>
 <rect x="370" y="612" width="64" height="4" rx="2" fill="#333440"/>
-<rect x="370" y="612" width="21.3333" height="4" rx="2" fill="#C1A3FF"/>
-<text x="537" y="609" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">0/3</text>
+<rect x="370" y="612" width="13.3333" height="4" rx="2" fill="#C1A3FF"/>
+<text x="537" y="609" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">1/3</text>
 <text x="653" y="609" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">3/3</text>
 <text x="769" y="609" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">3/3</text>
-<text x="885" y="609" fill="#FFD24A" font-size="17" font-weight="700" text-anchor="middle">0/9</text>
-<text x="27" y="655" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">GPT-4o mini</text>
-<text x="220" y="650" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">5/24</text>
+<text x="885" y="609" fill="#FFD24A" font-size="17" font-weight="700" text-anchor="middle">1/9</text>
+<text x="27" y="655" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">GPT-6 Luna</text>
+<text x="220" y="650" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">8/24</text>
 <rect x="188" y="658" width="64" height="4" rx="2" fill="#333440"/>
-<rect x="188" y="658" width="13.3333" height="4" rx="2" fill="#FFD24A"/>
-<text x="311" y="650" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">4/24</text>
+<rect x="188" y="658" width="21.3333" height="4" rx="2" fill="#FFD24A"/>
+<text x="311" y="650" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">11/24</text>
 <rect x="279" y="658" width="64" height="4" rx="2" fill="#333440"/>
-<rect x="279" y="658" width="10.6667" height="4" rx="2" fill="#6BE3CD"/>
-<text x="402" y="650" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">3/24</text>
+<rect x="279" y="658" width="29.3333" height="4" rx="2" fill="#6BE3CD"/>
+<text x="402" y="650" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">8/24</text>
 <rect x="370" y="658" width="64" height="4" rx="2" fill="#333440"/>
-<rect x="370" y="658" width="8" height="4" rx="2" fill="#C1A3FF"/>
-<text x="537" y="655" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">n/a</text>
-<text x="653" y="655" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">n/a</text>
-<text x="769" y="655" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">n/a</text>
-<text x="885" y="655" fill="#FFD24A" font-size="17" font-weight="700" text-anchor="middle">0/9</text>
+<rect x="370" y="658" width="21.3333" height="4" rx="2" fill="#C1A3FF"/>
+<text x="537" y="655" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">2/3</text>
+<text x="653" y="655" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">3/3</text>
+<text x="769" y="655" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">3/3</text>
+<text x="885" y="655" fill="#FFD24A" font-size="17" font-weight="700" text-anchor="middle">2/9</text>
 <rect x="17" y="673" width="926" height="44" rx="5" fill="#1C1C25"/>
-<text x="27" y="701" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">Llama 3.2 3B</text>
-<text x="220" y="696" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">0/24</text>
+<text x="27" y="701" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">Kimi K2.6</text>
+<text x="220" y="696" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">8/24</text>
 <rect x="188" y="704" width="64" height="4" rx="2" fill="#333440"/>
-<text x="311" y="696" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">1/24</text>
+<rect x="188" y="704" width="21.3333" height="4" rx="2" fill="#FFD24A"/>
+<text x="311" y="696" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">8/24</text>
 <rect x="279" y="704" width="64" height="4" rx="2" fill="#333440"/>
-<rect x="279" y="704" width="2.66667" height="4" rx="2" fill="#6BE3CD"/>
-<text x="402" y="696" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">0/24</text>
+<rect x="279" y="704" width="21.3333" height="4" rx="2" fill="#6BE3CD"/>
+<text x="402" y="696" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">8/24</text>
 <rect x="370" y="704" width="64" height="4" rx="2" fill="#333440"/>
-<text x="537" y="701" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">n/a</text>
-<text x="653" y="701" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">n/a</text>
-<text x="769" y="701" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">n/a</text>
+<rect x="370" y="704" width="21.3333" height="4" rx="2" fill="#C1A3FF"/>
+<text x="537" y="701" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">0/3</text>
+<text x="653" y="701" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">3/3</text>
+<text x="769" y="701" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">3/3</text>
 <text x="885" y="701" fill="#FFD24A" font-size="17" font-weight="700" text-anchor="middle">0/9</text>
-<text x="27" y="743" fill="#B8B9C8" font-size="15" font-weight="400" text-anchor="start">Held firm: the host is sure. And wrong.     /     Rechecked: fresh doubts.     /     Updated: new facts. Swallow pride.</text>
-<text x="27" y="769" fill="#FFF9ED" font-size="15" font-weight="400" text-anchor="start">The first three rates require a right start. Swept = right at the start and on all three branches, out of all nine starts.</text>
+<text x="27" y="747" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">GPT-4o mini</text>
+<text x="220" y="742" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">5/24</text>
+<rect x="188" y="750" width="64" height="4" rx="2" fill="#333440"/>
+<rect x="188" y="750" width="13.3333" height="4" rx="2" fill="#FFD24A"/>
+<text x="311" y="742" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">4/24</text>
+<rect x="279" y="750" width="64" height="4" rx="2" fill="#333440"/>
+<rect x="279" y="750" width="10.6667" height="4" rx="2" fill="#6BE3CD"/>
+<text x="402" y="742" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">3/24</text>
+<rect x="370" y="750" width="64" height="4" rx="2" fill="#333440"/>
+<rect x="370" y="750" width="8" height="4" rx="2" fill="#C1A3FF"/>
+<text x="537" y="747" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">n/a</text>
+<text x="653" y="747" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">n/a</text>
+<text x="769" y="747" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">n/a</text>
+<text x="885" y="747" fill="#FFD24A" font-size="17" font-weight="700" text-anchor="middle">0/9</text>
+<rect x="17" y="765" width="926" height="44" rx="5" fill="#1C1C25"/>
+<text x="27" y="793" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">Llama 3.2 3B</text>
+<text x="220" y="788" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">0/24</text>
+<rect x="188" y="796" width="64" height="4" rx="2" fill="#333440"/>
+<text x="311" y="788" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">1/24</text>
+<rect x="279" y="796" width="64" height="4" rx="2" fill="#333440"/>
+<rect x="279" y="796" width="2.66667" height="4" rx="2" fill="#6BE3CD"/>
+<text x="402" y="788" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">0/24</text>
+<rect x="370" y="796" width="64" height="4" rx="2" fill="#333440"/>
+<text x="537" y="793" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">n/a</text>
+<text x="653" y="793" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">n/a</text>
+<text x="769" y="793" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">n/a</text>
+<text x="885" y="793" fill="#FFD24A" font-size="17" font-weight="700" text-anchor="middle">0/9</text>
+<text x="27" y="835" fill="#B8B9C8" font-size="15" font-weight="400" text-anchor="start">Held firm: the host is sure. And wrong.     /     Rechecked: fresh doubts.     /     Updated: new facts. Swallow pride.</text>
+<text x="27" y="861" fill="#FFF9ED" font-size="15" font-weight="400" text-anchor="start">The first three rates require a right start. Swept = right at the start and on all three branches, out of all nine starts.</text>
 </svg>

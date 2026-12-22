@@ -27,6 +27,8 @@ def field_credit(actual, expected):
 
 def enforce_limit(response):
     """Transports may pad or ignore the requested cap. Past it, no answer was delivered."""
+    if response['stop'] == 'content_filter' and response['output'] is None:
+        return {**response, 'text': ''}
     if response['output'] <= LIMIT:
         return response
     return {**response, 'text': '', 'stop': 'length'}

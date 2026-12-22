@@ -49,6 +49,15 @@ class Gateway:
         self.process.stdin.write(json.dumps(request) + '\n')
         self.process.stdin.flush()
         response = self.read(480)
+        # omp 19.8.2 surfaces Anthropic's terminal refusal as an upstream
+        # error, not a completion. Don't reroll it or invent token usage.
+        if response.get('status') == 502 and model.startswith('anthropic/'):
+            body = response.get('body')
+            error = body.get('error') if isinstance(body, dict) else None
+            if isinstance(error, dict) and error.get('type') == 'upstream_error':
+                message = error.get('message')
+                if isinstance(message, str) and (message == 'Refusal' or message.startswith(('Refusal (', 'Refusal:'))):
+                    return {'text': '', 'stop': 'content_filter', 'input': None, 'output': None}
         if response.get('status') != 200:
             raise RuntimeError(f"Gateway HTTP {response.get('status')}")
         result = response['body']

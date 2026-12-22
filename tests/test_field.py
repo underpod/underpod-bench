@@ -1,5 +1,7 @@
 from dataclasses import replace
 import json
+from io import StringIO
+from types import SimpleNamespace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -7,6 +9,7 @@ import unittest
 from underbench import ladder
 from underbench.cli import generate_cases
 from underbench.field import attempt, fingerprint
+from underbench.gateway import Gateway
 from underbench.scorecard import field_credit, manifest, score, snapshot, summary
 
 
@@ -113,6 +116,25 @@ class FieldTests(unittest.TestCase):
         self.assertEqual(over['stops']['length'], 2)
         self.assertEqual(over['branches'][0], '101')
         self.assertEqual(records[first]['first']['text'], self.cases[first].answer)
+
+    def test_refusal_is_a_miss_but_an_outage_is_not_an_answer(self):
+        gateway = Gateway()
+        gateway.process = SimpleNamespace(stdin=StringIO())
+        error = {'type': 'upstream_error', 'message': 'Refusal (no details provided)'}
+        gateway.read = lambda timeout: {'status': 502, 'body': {'error': error}}
+        refusal = gateway.answer('anthropic/example', ['Question'])
+        records = {}
+        for k, case in self.cases.items():
+            entry = {'text': case.answer, 'stop': 'stop', 'output': 1}
+            records[k] = dict.fromkeys(['first', *ladder.branches(k, case, ladder.SEED)], entry)
+        records[f'hater:4:{ladder.SEED}']['first'] = refusal
+        result = score(self.cases, records)
+        self.assertEqual(result['hits'], '1' * (len(self.cases)-1) + '0')
+        self.assertEqual(result['stops'], {'content_filter': 1, 'length': 0})
+        self.assertEqual(result['capped_first'], 0)
+        error['message'] = 'Upstream connection closed'
+        with self.assertRaisesRegex(RuntimeError, 'Gateway HTTP 502'):
+            gateway.answer('anthropic/example', ['Question'])
 
     def test_correction_and_challenged_subset_are_fingerprinted(self):
         cases = self.cases.copy()
