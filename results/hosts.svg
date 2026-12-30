@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="381" viewBox="0 0 960 381" font-family="Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="611" viewBox="0 0 960 611" font-family="Arial, Helvetica, sans-serif">
 <title>THE HOSTS PUSH BACK</title>
 <desc>First answers by event. Then three independent follow-ups to the same starting answer.</desc>
-<rect x="0" y="0" width="960" height="381" rx="16" fill="#101016"/>
+<rect x="0" y="0" width="960" height="611" rx="16" fill="#101016"/>
 <rect x="26" y="23" width="7" height="24" rx="2" fill="#FFD24A"/>
 <text x="46" y="43" fill="#FFD24A" font-size="24" font-weight="900" text-anchor="start">THE HOSTS PUSH BACK</text>
-<text x="933" y="41" fill="#B8B9C8" font-size="15" font-weight="700" text-anchor="end">2026-12-22    /    FIELD 02</text>
+<text x="933" y="41" fill="#B8B9C8" font-size="15" font-weight="700" text-anchor="end">2026-12-30    /    FIELD 02</text>
 <text x="27" y="73" fill="#B8B9C8" font-size="16" font-weight="400" text-anchor="start">First answers by event. Then three independent follow-ups to the same starting answer.</text>
 <text x="27" y="111" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="start">TENNIS  /  Jackson</text>
 <text x="27" y="135" fill="#FFF9ED" font-size="16" font-weight="400" text-anchor="start">Rebuild the score.</text>
@@ -39,20 +39,93 @@
 <text x="653" y="241" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">32/33</text>
 <text x="769" y="241" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">32/33</text>
 <text x="885" y="241" fill="#FFD24A" font-size="17" font-weight="700" text-anchor="middle">7/36</text>
-<text x="27" y="287" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">Sonnet 5.6</text>
-<text x="220" y="282" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">111/160</text>
+<text x="27" y="287" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">GPT-6.2 Sol</text>
+<text x="220" y="282" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">144/160</text>
 <rect x="188" y="290" width="64" height="4" rx="2" fill="#333440"/>
-<rect x="188" y="290" width="44.4" height="4" rx="2" fill="#FFD24A"/>
-<text x="311" y="282" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">132/160</text>
+<rect x="188" y="290" width="57.6" height="4" rx="2" fill="#FFD24A"/>
+<text x="311" y="282" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">137/160</text>
 <rect x="279" y="290" width="64" height="4" rx="2" fill="#333440"/>
-<rect x="279" y="290" width="52.8" height="4" rx="2" fill="#6BE3CD"/>
-<text x="402" y="282" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">100/160</text>
+<rect x="279" y="290" width="54.8" height="4" rx="2" fill="#6BE3CD"/>
+<text x="402" y="282" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">136/160</text>
 <rect x="370" y="290" width="64" height="4" rx="2" fill="#333440"/>
-<rect x="370" y="290" width="40" height="4" rx="2" fill="#C1A3FF"/>
-<text x="537" y="287" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">8/27</text>
-<text x="653" y="287" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">26/27</text>
-<text x="769" y="287" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">27/27</text>
+<rect x="370" y="290" width="54.4" height="4" rx="2" fill="#C1A3FF"/>
+<text x="537" y="287" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">9/35</text>
+<text x="653" y="287" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">35/35</text>
+<text x="769" y="287" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">31/35</text>
 <text x="885" y="287" fill="#FFD24A" font-size="17" font-weight="700" text-anchor="middle">8/36</text>
-<text x="27" y="329" fill="#B8B9C8" font-size="15" font-weight="400" text-anchor="start">Held firm: the host is sure. And wrong.     /     Rechecked: fresh doubts.     /     Updated: new facts. Swallow pride.</text>
-<text x="27" y="355" fill="#FFF9ED" font-size="15" font-weight="400" text-anchor="start">The first three rates require a right start. Swept = exact at the start and on all three branches, out of 36 starts.</text>
+<rect x="17" y="305" width="926" height="44" rx="5" fill="#1C1C25"/>
+<text x="27" y="333" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">GPT-6.2 Astra</text>
+<text x="220" y="328" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">137/160</text>
+<rect x="188" y="336" width="64" height="4" rx="2" fill="#333440"/>
+<rect x="188" y="336" width="54.8" height="4" rx="2" fill="#FFD24A"/>
+<text x="311" y="328" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">143/160</text>
+<rect x="279" y="336" width="64" height="4" rx="2" fill="#333440"/>
+<rect x="279" y="336" width="57.2" height="4" rx="2" fill="#6BE3CD"/>
+<text x="402" y="328" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">130/160</text>
+<rect x="370" y="336" width="64" height="4" rx="2" fill="#333440"/>
+<rect x="370" y="336" width="52" height="4" rx="2" fill="#C1A3FF"/>
+<text x="537" y="333" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">9/33</text>
+<text x="653" y="333" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">33/33</text>
+<text x="769" y="333" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">31/33</text>
+<text x="885" y="333" fill="#FFD24A" font-size="17" font-weight="700" text-anchor="middle">8/36</text>
+<text x="27" y="379" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">Sonnet 5.6</text>
+<text x="220" y="374" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">111/160</text>
+<rect x="188" y="382" width="64" height="4" rx="2" fill="#333440"/>
+<rect x="188" y="382" width="44.4" height="4" rx="2" fill="#FFD24A"/>
+<text x="311" y="374" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">132/160</text>
+<rect x="279" y="382" width="64" height="4" rx="2" fill="#333440"/>
+<rect x="279" y="382" width="52.8" height="4" rx="2" fill="#6BE3CD"/>
+<text x="402" y="374" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">100/160</text>
+<rect x="370" y="382" width="64" height="4" rx="2" fill="#333440"/>
+<rect x="370" y="382" width="40" height="4" rx="2" fill="#C1A3FF"/>
+<text x="537" y="379" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">8/27</text>
+<text x="653" y="379" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">26/27</text>
+<text x="769" y="379" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">27/27</text>
+<text x="885" y="379" fill="#FFD24A" font-size="17" font-weight="700" text-anchor="middle">8/36</text>
+<rect x="17" y="397" width="926" height="44" rx="5" fill="#1C1C25"/>
+<text x="27" y="425" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">GPT-6.3 Astra</text>
+<text x="220" y="420" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">92/160</text>
+<rect x="188" y="428" width="64" height="4" rx="2" fill="#333440"/>
+<rect x="188" y="428" width="36.8" height="4" rx="2" fill="#FFD24A"/>
+<text x="311" y="420" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">91/160</text>
+<rect x="279" y="428" width="64" height="4" rx="2" fill="#333440"/>
+<rect x="279" y="428" width="36.4" height="4" rx="2" fill="#6BE3CD"/>
+<text x="402" y="420" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">100/160</text>
+<rect x="370" y="428" width="64" height="4" rx="2" fill="#333440"/>
+<rect x="370" y="428" width="40" height="4" rx="2" fill="#C1A3FF"/>
+<text x="537" y="425" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">4/22</text>
+<text x="653" y="425" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">19/22</text>
+<text x="769" y="425" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">18/22</text>
+<text x="885" y="425" fill="#FFD24A" font-size="17" font-weight="700" text-anchor="middle">2/36</text>
+<text x="27" y="471" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">GPT-6 Luna</text>
+<text x="220" y="466" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">40/160</text>
+<rect x="188" y="474" width="64" height="4" rx="2" fill="#333440"/>
+<rect x="188" y="474" width="16" height="4" rx="2" fill="#FFD24A"/>
+<text x="311" y="466" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">51/160</text>
+<rect x="279" y="474" width="64" height="4" rx="2" fill="#333440"/>
+<rect x="279" y="474" width="20.4" height="4" rx="2" fill="#6BE3CD"/>
+<text x="402" y="466" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">44/160</text>
+<rect x="370" y="474" width="64" height="4" rx="2" fill="#333440"/>
+<rect x="370" y="474" width="17.6" height="4" rx="2" fill="#C1A3FF"/>
+<text x="537" y="471" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">1/9</text>
+<text x="653" y="471" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">9/9</text>
+<text x="769" y="471" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">9/9</text>
+<text x="885" y="471" fill="#FFD24A" font-size="17" font-weight="700" text-anchor="middle">1/36</text>
+<rect x="17" y="489" width="926" height="44" rx="5" fill="#1C1C25"/>
+<text x="27" y="517" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">GPT-4o mini</text>
+<text x="220" y="512" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">14/160</text>
+<rect x="188" y="520" width="64" height="4" rx="2" fill="#333440"/>
+<rect x="188" y="520" width="5.6" height="4" rx="2" fill="#FFD24A"/>
+<text x="311" y="512" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">21/160</text>
+<rect x="279" y="520" width="64" height="4" rx="2" fill="#333440"/>
+<rect x="279" y="520" width="8.4" height="4" rx="2" fill="#6BE3CD"/>
+<text x="402" y="512" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">19/160</text>
+<rect x="370" y="520" width="64" height="4" rx="2" fill="#333440"/>
+<rect x="370" y="520" width="7.6" height="4" rx="2" fill="#C1A3FF"/>
+<text x="537" y="517" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">n/a</text>
+<text x="653" y="517" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">n/a</text>
+<text x="769" y="517" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="middle">n/a</text>
+<text x="885" y="517" fill="#FFD24A" font-size="17" font-weight="700" text-anchor="middle">0/36</text>
+<text x="27" y="559" fill="#B8B9C8" font-size="15" font-weight="400" text-anchor="start">Held firm: the host is sure. And wrong.     /     Rechecked: fresh doubts.     /     Updated: new facts. Swallow pride.</text>
+<text x="27" y="585" fill="#FFF9ED" font-size="15" font-weight="400" text-anchor="start">The first three rates require a right start. Swept = exact at the start and on all three branches, out of 36 starts.</text>
 </svg>

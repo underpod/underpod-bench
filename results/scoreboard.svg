@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="376" viewBox="0 0 960 376" font-family="Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="616" viewBox="0 0 960 616" font-family="Arial, Helvetica, sans-serif">
 <title>UNDERPOD BENCH</title>
 <desc>480 questions. Each level is worth 60. Exact answers only. No tools. No points for showing your work.</desc>
-<rect x="0" y="0" width="960" height="376" rx="16" fill="#101016"/>
+<rect x="0" y="0" width="960" height="616" rx="16" fill="#101016"/>
 <rect x="26" y="23" width="7" height="24" rx="2" fill="#FFD24A"/>
 <text x="46" y="43" fill="#FFD24A" font-size="24" font-weight="900" text-anchor="start">UNDERPOD BENCH</text>
-<text x="933" y="41" fill="#B8B9C8" font-size="15" font-weight="700" text-anchor="end">2026-12-22    /    FIELD 02</text>
+<text x="933" y="41" fill="#B8B9C8" font-size="15" font-weight="700" text-anchor="end">2026-12-30    /    FIELD 02</text>
 <text x="27" y="73" fill="#B8B9C8" font-size="16" font-weight="400" text-anchor="start">480 questions. Each level is worth 60. Exact answers only. No tools. No points for showing your work.</text>
 <text x="27" y="128" fill="#B8B9C8" font-size="14" font-weight="700" text-anchor="start">MODEL</text>
 <text x="207" y="109" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">Mic</text>
@@ -46,7 +46,7 @@
 <text x="727" y="178" fill="#FFD24A" font-size="19" font-weight="800" text-anchor="middle">435/480</text>
 <text x="828" y="177" fill="#6BE3CD" font-size="17" font-weight="700" text-anchor="middle">435/444</text>
 <text x="911" y="177" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">91.9%</text>
-<text x="27" y="223" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">Sonnet 5.6</text>
+<text x="27" y="223" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">GPT-6.2 Sol</text>
 <rect x="178" y="200" width="58" height="38" rx="5" fill="#FFD24A"/>
 <text x="207" y="226" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">60</text>
 <rect x="240" y="200" width="58" height="38" rx="5" fill="#FFD24A"/>
@@ -54,29 +54,129 @@
 <rect x="302" y="200" width="58" height="38" rx="5" fill="#FFD24A"/>
 <text x="331" y="226" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">60</text>
 <rect x="364" y="200" width="58" height="38" rx="5" fill="#FFD24A"/>
-<text x="393" y="226" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">59</text>
-<rect x="426" y="200" width="58" height="38" rx="5" fill="#FFD24A"/>
-<text x="455" y="226" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">52</text>
-<rect x="488" y="200" width="58" height="38" rx="5" fill="#705122"/>
-<text x="517" y="226" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">24</text>
-<rect x="550" y="200" width="58" height="38" rx="5" fill="#A57B24"/>
-<text x="579" y="226" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">28</text>
-<rect x="612" y="200" width="58" height="38" rx="5" fill="#252530"/>
-<text x="641" y="226" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
-<text x="727" y="226" fill="#FFD24A" font-size="19" font-weight="800" text-anchor="middle">343/480</text>
-<text x="828" y="225" fill="#6BE3CD" font-size="17" font-weight="700" text-anchor="middle">343/378</text>
-<text x="911" y="225" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">72.8%</text>
-<rect x="26" y="253" width="908" height="1" rx="0" fill="#333440"/>
-<text x="27" y="281" fill="#B8B9C8" font-size="14" font-weight="700" text-anchor="start">ALL MODELS</text>
-<text x="207" y="281" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="middle">100%</text>
-<text x="269" y="281" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="middle">100%</text>
-<text x="331" y="281" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="middle">100%</text>
-<text x="393" y="281" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="middle">98%</text>
-<text x="455" y="281" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="middle">93%</text>
-<text x="517" y="281" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="middle">62%</text>
-<text x="579" y="281" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="middle">64%</text>
-<text x="641" y="281" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="middle">30%</text>
-<text x="27" y="308" fill="#B8B9C8" font-size="15" font-weight="400" text-anchor="start">Content = correct final lines / nonblank answers within budget. Skips caps and filters, so compare denominators.</text>
-<text x="27" y="331" fill="#B8B9C8" font-size="15" font-weight="400" text-anchor="start">Fields = average fraction of slots right across every question. Missing answers get zero. Only Exact sets rank.</text>
-<text x="27" y="356" fill="#FFF9ED" font-size="15" font-weight="700" text-anchor="start">One point per answer. Tyler’s lawyers have appealed the other 479.</text>
+<text x="393" y="226" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">58</text>
+<rect x="426" y="200" width="58" height="38" rx="5" fill="#DFB039"/>
+<text x="455" y="226" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">48</text>
+<rect x="488" y="200" width="58" height="38" rx="5" fill="#DFB039"/>
+<text x="517" y="226" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">45</text>
+<rect x="550" y="200" width="58" height="38" rx="5" fill="#FFD24A"/>
+<text x="579" y="226" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">50</text>
+<rect x="612" y="200" width="58" height="38" rx="5" fill="#A57B24"/>
+<text x="641" y="226" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">36</text>
+<text x="727" y="226" fill="#FFD24A" font-size="19" font-weight="800" text-anchor="middle">417/480</text>
+<text x="828" y="225" fill="#6BE3CD" font-size="17" font-weight="700" text-anchor="middle">417/480</text>
+<text x="911" y="225" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">95.0%</text>
+<text x="27" y="271" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">GPT-6.2 Astra</text>
+<rect x="178" y="248" width="58" height="38" rx="5" fill="#FFD24A"/>
+<text x="207" y="274" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">60</text>
+<rect x="240" y="248" width="58" height="38" rx="5" fill="#FFD24A"/>
+<text x="269" y="274" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">60</text>
+<rect x="302" y="248" width="58" height="38" rx="5" fill="#FFD24A"/>
+<text x="331" y="274" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">60</text>
+<rect x="364" y="248" width="58" height="38" rx="5" fill="#FFD24A"/>
+<text x="393" y="274" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">60</text>
+<rect x="426" y="248" width="58" height="38" rx="5" fill="#FFD24A"/>
+<text x="455" y="274" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">57</text>
+<rect x="488" y="248" width="58" height="38" rx="5" fill="#DFB039"/>
+<text x="517" y="274" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">44</text>
+<rect x="550" y="248" width="58" height="38" rx="5" fill="#DFB039"/>
+<text x="579" y="274" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">39</text>
+<rect x="612" y="248" width="58" height="38" rx="5" fill="#A57B24"/>
+<text x="641" y="274" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">30</text>
+<text x="727" y="274" fill="#FFD24A" font-size="19" font-weight="800" text-anchor="middle">410/480</text>
+<text x="828" y="273" fill="#6BE3CD" font-size="17" font-weight="700" text-anchor="middle">410/480</text>
+<text x="911" y="273" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">92.8%</text>
+<text x="27" y="319" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">Sonnet 5.6</text>
+<rect x="178" y="296" width="58" height="38" rx="5" fill="#FFD24A"/>
+<text x="207" y="322" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">60</text>
+<rect x="240" y="296" width="58" height="38" rx="5" fill="#FFD24A"/>
+<text x="269" y="322" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">60</text>
+<rect x="302" y="296" width="58" height="38" rx="5" fill="#FFD24A"/>
+<text x="331" y="322" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">60</text>
+<rect x="364" y="296" width="58" height="38" rx="5" fill="#FFD24A"/>
+<text x="393" y="322" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">59</text>
+<rect x="426" y="296" width="58" height="38" rx="5" fill="#FFD24A"/>
+<text x="455" y="322" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">52</text>
+<rect x="488" y="296" width="58" height="38" rx="5" fill="#705122"/>
+<text x="517" y="322" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">24</text>
+<rect x="550" y="296" width="58" height="38" rx="5" fill="#A57B24"/>
+<text x="579" y="322" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">28</text>
+<rect x="612" y="296" width="58" height="38" rx="5" fill="#252530"/>
+<text x="641" y="322" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<text x="727" y="322" fill="#FFD24A" font-size="19" font-weight="800" text-anchor="middle">343/480</text>
+<text x="828" y="321" fill="#6BE3CD" font-size="17" font-weight="700" text-anchor="middle">343/378</text>
+<text x="911" y="321" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">72.8%</text>
+<text x="27" y="367" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">GPT-6.3 Astra</text>
+<rect x="178" y="344" width="58" height="38" rx="5" fill="#FFD24A"/>
+<text x="207" y="370" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">60</text>
+<rect x="240" y="344" width="58" height="38" rx="5" fill="#FFD24A"/>
+<text x="269" y="370" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">60</text>
+<rect x="302" y="344" width="58" height="38" rx="5" fill="#FFD24A"/>
+<text x="331" y="370" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">55</text>
+<rect x="364" y="344" width="58" height="38" rx="5" fill="#DFB039"/>
+<text x="393" y="370" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">47</text>
+<rect x="426" y="344" width="58" height="38" rx="5" fill="#A57B24"/>
+<text x="455" y="370" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">30</text>
+<rect x="488" y="344" width="58" height="38" rx="5" fill="#403526"/>
+<text x="517" y="370" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">9</text>
+<rect x="550" y="344" width="58" height="38" rx="5" fill="#705122"/>
+<text x="579" y="370" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">15</text>
+<rect x="612" y="344" width="58" height="38" rx="5" fill="#403526"/>
+<text x="641" y="370" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">7</text>
+<text x="727" y="370" fill="#FFD24A" font-size="19" font-weight="800" text-anchor="middle">283/480</text>
+<text x="828" y="369" fill="#6BE3CD" font-size="17" font-weight="700" text-anchor="middle">283/480</text>
+<text x="911" y="369" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">81.4%</text>
+<text x="27" y="415" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">GPT-6 Luna</text>
+<rect x="178" y="392" width="58" height="38" rx="5" fill="#FFD24A"/>
+<text x="207" y="418" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">60</text>
+<rect x="240" y="392" width="58" height="38" rx="5" fill="#FFD24A"/>
+<text x="269" y="418" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">58</text>
+<rect x="302" y="392" width="58" height="38" rx="5" fill="#403526"/>
+<text x="331" y="418" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">10</text>
+<rect x="364" y="392" width="58" height="38" rx="5" fill="#403526"/>
+<text x="393" y="418" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">7</text>
+<rect x="426" y="392" width="58" height="38" rx="5" fill="#252530"/>
+<text x="455" y="418" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<rect x="488" y="392" width="58" height="38" rx="5" fill="#252530"/>
+<text x="517" y="418" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<rect x="550" y="392" width="58" height="38" rx="5" fill="#252530"/>
+<text x="579" y="418" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<rect x="612" y="392" width="58" height="38" rx="5" fill="#252530"/>
+<text x="641" y="418" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<text x="727" y="418" fill="#FFD24A" font-size="19" font-weight="800" text-anchor="middle">135/480</text>
+<text x="828" y="417" fill="#6BE3CD" font-size="17" font-weight="700" text-anchor="middle">135/480</text>
+<text x="911" y="417" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">35.1%</text>
+<text x="27" y="463" fill="#FFF9ED" font-size="17" font-weight="700" text-anchor="start">GPT-4o mini</text>
+<rect x="178" y="440" width="58" height="38" rx="5" fill="#FFD24A"/>
+<text x="207" y="466" fill="#101016" font-size="20" font-weight="700" text-anchor="middle">52</text>
+<rect x="240" y="440" width="58" height="38" rx="5" fill="#403526"/>
+<text x="269" y="466" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">2</text>
+<rect x="302" y="440" width="58" height="38" rx="5" fill="#252530"/>
+<text x="331" y="466" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<rect x="364" y="440" width="58" height="38" rx="5" fill="#252530"/>
+<text x="393" y="466" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<rect x="426" y="440" width="58" height="38" rx="5" fill="#252530"/>
+<text x="455" y="466" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<rect x="488" y="440" width="58" height="38" rx="5" fill="#252530"/>
+<text x="517" y="466" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<rect x="550" y="440" width="58" height="38" rx="5" fill="#252530"/>
+<text x="579" y="466" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<rect x="612" y="440" width="58" height="38" rx="5" fill="#252530"/>
+<text x="641" y="466" fill="#FFF9ED" font-size="20" font-weight="700" text-anchor="middle">0</text>
+<text x="727" y="466" fill="#FFD24A" font-size="19" font-weight="800" text-anchor="middle">54/480</text>
+<text x="828" y="465" fill="#6BE3CD" font-size="17" font-weight="700" text-anchor="middle">55/480</text>
+<text x="911" y="465" fill="#FFF9ED" font-size="16" font-weight="700" text-anchor="middle">16.1%</text>
+<rect x="26" y="493" width="908" height="1" rx="0" fill="#333440"/>
+<text x="27" y="521" fill="#B8B9C8" font-size="14" font-weight="700" text-anchor="start">ALL MODELS</text>
+<text x="207" y="521" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="middle">98%</text>
+<text x="269" y="521" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="middle">86%</text>
+<text x="331" y="521" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="middle">73%</text>
+<text x="393" y="521" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="middle">69%</text>
+<text x="455" y="521" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="middle">59%</text>
+<text x="517" y="521" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="middle">41%</text>
+<text x="579" y="521" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="middle">43%</text>
+<text x="641" y="521" fill="#FFD24A" font-size="16" font-weight="700" text-anchor="middle">26%</text>
+<text x="27" y="548" fill="#B8B9C8" font-size="15" font-weight="400" text-anchor="start">Content = correct final lines / nonblank answers within budget. Skips caps and filters, so compare denominators.</text>
+<text x="27" y="571" fill="#B8B9C8" font-size="15" font-weight="400" text-anchor="start">Fields = average fraction of slots right across every question. Missing answers get zero. Only Exact sets rank.</text>
+<text x="27" y="596" fill="#FFF9ED" font-size="15" font-weight="700" text-anchor="start">One point per answer. Tyler’s lawyers have appealed the other 479.</text>
 </svg>
